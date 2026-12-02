@@ -9,7 +9,7 @@
  * emailed to the visitor as a PDF attachment from the account that deploys this script.
  * The first deploy asks to allow "Send email as you" and "Connect to an external service".
  */
-const SITE = 'https://nutranovel.vercel.app';  // change when the site moves to its own domain
+const SITE = 'https://nutranoveladdtives-website.vercel.app';  // change when the site moves to its own domain
 const SHEET_NAME = 'Leads';
 const HEADERS = ['Date', 'Name', 'Email', 'Phone', 'Company', 'Document', 'Page', 'Paper emailed'];
 
