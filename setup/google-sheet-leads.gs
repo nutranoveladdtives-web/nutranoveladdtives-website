@@ -8,8 +8,13 @@
  * Scientific-paper requests also carry `file` (e.g. /assets/docs/papers/….pdf): the paper is then
  * emailed to the visitor as a PDF attachment from the account that deploys this script.
  * The first deploy asks to allow "Send email as you" and "Connect to an external service".
+ *
+ * Every lead (catalogue, brochure, paper, newsletter) is also emailed to NOTIFY_TO, with
+ * Reply-To set to the visitor. After editing, use Deploy > Manage deployments > Edit >
+ * Version: New version, so the existing web-app URL (LEAD_WEBHOOK_URL in Vercel) keeps working.
  */
 const SITE = 'https://nutranoveladdtives-website.vercel.app';  // change when the site moves to its own domain
+const NOTIFY_TO = 'sales@nutranovel.com';  // every website lead is emailed here
 const SHEET_NAME = 'Leads';
 const HEADERS = ['Date', 'Name', 'Email', 'Phone', 'Company', 'Document', 'Page', 'Paper emailed'];
 
@@ -43,6 +48,24 @@ function doPost(e) {
       } catch (err) { sent = 'Failed: ' + err.message; }
     }
     sh.appendRow([new Date(d.at || Date.now()), d.name, d.email, d.phone, d.company, d.document, d.page, sent].map(safe));
+    // Notify the sales inbox of every lead; Reply goes straight to the visitor
+    try {
+      MailApp.sendEmail({
+        to: NOTIFY_TO,
+        replyTo: d.email,
+        name: 'Nutranovel Website',
+        subject: 'Website lead: ' + (d.document || 'Enquiry') + ' (' + d.name + ')',
+        body: 'New lead from the Nutranovel website\n\n' +
+              'Name:     ' + (d.name || '') + '\n' +
+              'Email:    ' + (d.email || '') + '\n' +
+              'Phone:    ' + (d.phone || '') + '\n' +
+              'Company:  ' + (d.company || '') + '\n' +
+              'Request:  ' + (d.document || '') + '\n' +
+              'Page:     ' + SITE + (d.page || '') + '\n' +
+              'Paper emailed: ' + (sent || '-') + '\n' +
+              'Time:     ' + (d.at || new Date().toISOString()) + '\n',
+      });
+    } catch (err) { console.error('notify failed: ' + err.message); }
     return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
   } finally {
     lock.releaseLock();
