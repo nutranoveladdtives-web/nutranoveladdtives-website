@@ -3,6 +3,9 @@ export default function Sprite() {
   return (
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
       <defs>
+        <linearGradient id="lf-g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#1C7360" /><stop offset=".55" stopColor="#2A957A" /><stop offset="1" stopColor="#5CCBA8" /></linearGradient>
+        <linearGradient id="lf-g2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#155446" /><stop offset=".6" stopColor="#22846A" /><stop offset="1" stopColor="#35AE8B" /></linearGradient>
+        <linearGradient id="lf-stem" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#1A6B57" /><stop offset="1" stopColor="#3CBA96" /></linearGradient>
         <symbol id="i-home" viewBox="0 0 32 32">
           <path d="M4 15 16 5l12 10M7.5 12.5V26a1.5 1.5 0 0 0 1.5 1.5h4.5v-7h5v7H23a1.5 1.5 0 0 0 1.5-1.5V12.5M22 5.5h3v3.5" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" />
         </symbol>
