@@ -1,5 +1,8 @@
+node_modules
+.next
 .vercel
 .env*
 .claude
 .DS_Store
 **/.DS_Store
+next-env.d.ts

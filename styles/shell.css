@@ -1,0 +1,2 @@
+/* Page wrapper that carries the old <body> class (pk-page, bl-page …) without adding a layout box */
+.nn-page { display: contents; }

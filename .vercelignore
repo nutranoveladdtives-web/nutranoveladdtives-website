@@ -1,8 +1,6 @@
+setup
+deliverables
 .claude
 .DS_Store
 **/.DS_Store
 .env*
-.vercel
-.gitignore
-setup
-deliverables
