@@ -6,8 +6,8 @@
  * Deployed as Web app (Execute as: Me, Who has access: Anyone); its URL is LEAD_WEBHOOK_URL in Vercel.
  * The website's /api/lead function posts each catalogue / brochure lead here.
  *
- * Scientific-paper requests also carry `file` (e.g. /assets/docs/papers/….pdf): the paper is then
- * emailed to the visitor as a PDF attachment from the account that deploys this script.
+ * Paper requests, and catalogue / brochure requests that have a PDF (lib/brochures.js), carry `file`
+ * (/assets/docs/…pdf): that PDF is emailed to the visitor from the account that deploys this script.
  * The first deploy asks to allow "Send email as you" and "Connect to an external service".
  *
  * Every lead (catalogue, brochure, paper, newsletter) is also emailed to NOTIFY_TO, with
@@ -35,14 +35,19 @@ function doPost(e) {
     // A leading ' keeps values like "+91…" as text and stops formula injection
     const safe = v => (typeof v === 'string' && /^[=+\-@]/.test(v) ? "'" + v : v || '');
     let sent = '';
-    if (d.file && /^\/assets\/docs\/papers\/[a-z0-9-]+\.pdf$/.test(d.file)) {
+    if (d.file && /^\/assets\/docs\/(papers\/|brochures\/)?[a-z0-9-]+\.pdf$/.test(d.file)) {
       try {
         const pdf = UrlFetchApp.fetch(SITE + d.file).getBlob().setName(d.file.split('/').pop());
+        const paper = d.file.indexOf('/papers/') !== -1;
         MailApp.sendEmail({
           to: d.email,
-          subject: 'Your requested paper from Nutranovel Additives',
-          body: 'Dear ' + d.name + ',\n\nThank you for your interest in our research. Please find attached the full paper:\n\n' +
-                d.document + '\n\nKind regards,\nNutranovel Additives Pvt. Ltd.',
+          subject: paper ? 'Your requested paper from Nutranovel Additives' : 'Your ' + d.document + ' from Nutranovel Additives',
+          body: 'Dear ' + d.name + ',\n\n' +
+                (paper ? 'Thank you for your interest in our research. Please find attached the full paper:\n\n' + d.document
+                       : 'Thank you for your interest in Nutranovel Additives. Please find attached the ' + d.document + '.') +
+                '\n\nFor product or technical queries, simply reply to this email or write to ' + NOTIFY_TO + '.' +
+                '\n\nKind regards,\nNutranovel Additives Pvt. Ltd.',
+          replyTo: NOTIFY_TO,
           name: 'Nutranovel Additives',
           attachments: [pdf],
         });
@@ -68,7 +73,7 @@ function doPost(e) {
               'Time:     ' + (d.at || new Date().toISOString()) + '\n',
       });
     } catch (err) { console.error('notify failed: ' + err.message); }
-    return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, sent: sent === 'Yes' })).setMimeType(ContentService.MimeType.JSON);
   } finally {
     lock.releaseLock();
   }
