@@ -11,10 +11,10 @@ export default function TawkTo() {
   return (
     <Script id="tawk" strategy="lazyOnload">{`
 var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
-// bottom-left, so it does not cover the back-to-top button on the right
+// bottom-right, stacked above the back-to-top button (52px at right/bottom 22px); on the left its greeting covered hero buttons
 Tawk_API.customStyle = { visibility: {
-  desktop: { position: 'bl', xOffset: 20, yOffset: 20 },
-  mobile: { position: 'bl', xOffset: 10, yOffset: 10 } } };
+  desktop: { position: 'br', xOffset: 16, yOffset: 86 },
+  mobile: { position: 'br', xOffset: 8, yOffset: 70 } } };
 (function () { var s = document.createElement('script'); s.async = true;
   s.src = 'https://embed.tawk.to/${PROPERTY}/${WIDGET}'; s.charset = 'UTF-8'; s.setAttribute('crossorigin', '*');
   document.body.appendChild(s); })();
