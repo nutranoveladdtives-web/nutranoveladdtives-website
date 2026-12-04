@@ -1,16 +1,38 @@
 import { preload } from 'react-dom';
 import Shell from './Shell';
 import ExpertCta from './ExpertCta';
-import data from '../content/blog.json';
+import { sanity, img } from '../lib/sanity';
+import { PortableText, toc, minutes } from './PortableText';
 
-/* Blog listing + article pages. Articles live in content/blog.json (body is the article HTML,
-   converted word-for-word from the Word files in setup/blog-src/). */
-const html = s => ({ dangerouslySetInnerHTML: { __html: s } });
-const posts = data.posts;
+/* Blog listing + article pages. Articles are edited in Sanity (studio/schemas/post.js);
+   the URL of each article is /blog-<slug>. */
+const CATEGORIES = ['Poultry', 'Swine', 'Aquaculture', 'One Health'];
+// species names in titles are set in italics, as in the original articles
+const Title = ({ t }) => t.split(/(E\. coli)/).map((x, i) => (i % 2 ? <em key={i}>{x}</em> : x));
 
-export function blogMeta(route) {
-  const p = posts.find(q => q.route === route);
-  return { title: `${p.titlePlain} — Blog — Nutranovel Additives`, description: p.excerpt, path: `/${route}`, image: p.img };
+const FIELDS = `title, "slug": slug.current, category, badge, excerpt, mainImage, publishedAt, body, mins`;
+export async function getPosts() {
+  const list = await sanity(`*[_type == "post" && defined(slug.current)] | order(publishedAt desc, order asc) { ${FIELDS} }`);
+  return list.map(p => ({
+    ...p,
+    route: `blog-${p.slug}`,
+    cat: p.category,
+    titlePlain: p.title,
+    mins: p.mins || minutes(p.body),
+    img: img(p.mainImage, { w: 1600 }),
+    thumb: img(p.mainImage, { w: 720, h: 450 }),
+  }));
+}
+export async function getPost(route) {
+  const posts = await getPosts();
+  const k = posts.findIndex(q => q.route === route);
+  return { posts, k, p: posts[k] };
+}
+
+export async function blogMeta(route) {
+  const { p } = await getPost(route);
+  if (!p) return {};
+  return { title: `${p.titlePlain} — Blog — Nutranovel Additives`, description: p.excerpt, path: `/${route}`, image: img(p.mainImage, { w: 1200, h: 630 }) };
 }
 
 function Crumbs({ children }) {
@@ -41,14 +63,14 @@ export function BlogCard({ p }) {
       <a className="bcard__a" href={`/${p.route}`}>
         <span className="bcard__img">
           <img src={p.thumb} alt="" loading="lazy" />
-          <span className="btag">{p.badge}</span>
+          {p.badge && <span className="btag">{p.badge}</span>}
         </span>
         <span className="bcard__body">
           <span className="bmeta">
             <svg><use href="#bl-clock" /></svg>
             {`${p.mins} min read`}
           </span>
-          <b className="bcard__t" {...html(p.title)} />
+          <b className="bcard__t"><Title t={p.title} /></b>
           <span className="bcard__x">{p.excerpt}</span>
           <span className="bmore">
             Read Article{' '}
@@ -60,11 +82,12 @@ export function BlogCard({ p }) {
   );
 }
 
-export function BlogListPage() {
-  // 26.11.26: no featured article; the Antimicrobial Resistance post goes to the end of the list
-  const grid = [...posts.slice(1), posts[0]];
-  const counts = data.categories.map(c => [c, posts.filter(p => p.cat === c).length]).filter(([, n]) => n);
-  preload(grid[0].thumb, { as: 'image' });
+export async function BlogListPage() {
+  // newest first (the order of "Published on" dates in Sanity)
+  const posts = await getPosts();
+  const grid = posts;
+  const counts = CATEGORIES.map(c => [c, posts.filter(p => p.cat === c).length]).filter(([, n]) => n);
+  if (grid[0]) preload(grid[0].thumb, { as: 'image' });
   return (
     <Shell pageClass="bl-page" active="Knowledge Hub" toast scripts={['chrome', 'blog', 'news']}>
       <main id="main">
@@ -109,9 +132,9 @@ export function BlogListPage() {
   );
 }
 
-export function BlogPostPage({ route }) {
-  const k = posts.findIndex(q => q.route === route);
-  const p = posts[k];
+export async function BlogPostPage({ route }) {
+  const { posts, k, p } = await getPost(route);
+  const contents = toc(p.body);
   const prev = posts[k - 1], next = posts[k + 1];
   const related = posts.filter(q => q !== p)
     .sort((a, b) => (a.cat !== p.cat) - (b.cat !== p.cat) || posts.indexOf(a) - posts.indexOf(b)).slice(0, 3);
@@ -124,13 +147,13 @@ export function BlogPostPage({ route }) {
           <div className="wrap bah__in">
             <Crumbs><a href="/blog">Blog</a></Crumbs>
             <div className="bah__meta up" style={{ '--d': '2' }}>
-              <span className="btag btag--l">{p.badge}</span>
+              {p.badge && <span className="btag btag--l">{p.badge}</span>}
               <span className="bmeta bmeta--l">
                 <svg><use href="#bl-clock" /></svg>
                 {`${p.mins} min read`}
               </span>
             </div>
-            <h1 className="bah__h up" style={{ '--d': '3' }} {...html(p.title)} />
+            <h1 className="bah__h up" style={{ '--d': '3' }}><Title t={p.title} /></h1>
           </div>
         </section>
         <div className="wrap bah__fig up" style={{ '--d': '4' }} data-hero>
@@ -145,7 +168,7 @@ export function BlogPostPage({ route }) {
                   On this page
                 </p>
                 <ol className="btoc__list" id="bToc">
-                  {p.toc.map(t => <li className={`btoc__l${t.level}`} key={t.id}><a href={`#${t.id}`} {...html(t.html)} /></li>)}
+                  {contents.map(t => <li className={`btoc__l${t.level}`} key={t.id}><a href={`#${t.id}`}>{t.text}</a></li>)}
                 </ol>
                 <p className="btoc__h btoc__h--s">Share</p>
                 <div className="bshare" data-title={p.titlePlain}>
@@ -156,20 +179,20 @@ export function BlogPostPage({ route }) {
                 </div>
               </div>
             </aside>
-            <article className="bprose" id="bProse" {...html(p.body)} />
+            <article className="bprose" id="bProse"><PortableText value={p.body} /></article>
           </div>
           <div className="wrap">
             <nav className="bnav" aria-label="More articles">
               {prev ? (
                 <a className="bnav__a" href={`/${prev.route}`}>
                   <small><svg className="ic ic--sm"><use href="#i-arrow-l" /></svg> Previous</small>
-                  <b {...html(prev.title)} />
+                  <b><Title t={prev.title} /></b>
                 </a>
               ) : <span />}
               {next && (
                 <a className="bnav__a bnav__a--n" href={`/${next.route}`}>
                   <small>Next <svg className="ic ic--sm"><use href="#i-arrow" /></svg></small>
-                  <b {...html(next.title)} />
+                  <b><Title t={next.title} /></b>
                 </a>
               )}
             </nav>
