@@ -5,6 +5,13 @@ const nextConfig = {
   reactStrictMode: false,
   async redirects() {
     return [
+      // The old Vercel address sends visitors (and search engines) to the real domain.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'nutranoveladdtives-website.vercel.app' }],
+        destination: 'https://www.nutranovel.com/:path*',
+        permanent: true,
+      },
       { source: '/index.html', destination: '/', permanent: true },
       { source: '/:page([a-z0-9-]+).html', destination: '/:page', permanent: true },
     ];
