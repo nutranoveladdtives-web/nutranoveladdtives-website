@@ -13,7 +13,7 @@
  * Reply-To set to the visitor. After editing, use Deploy > Manage deployments > Edit >
  * Version: New version, so the existing web-app URL (LEAD_WEBHOOK_URL in Vercel) keeps working.
  */
-const SITE = 'https://nutranoveladdtives-website.vercel.app';  // change when the site moves to its own domain
+const SITE = 'https://www.nutranovel.com';
 const NOTIFY_TO = 'sales@nutranovel.com';  // every website lead is emailed here
 const SHEET_NAME = 'Leads';
 const HEADERS = ['Date', 'Name', 'Email', 'Phone', 'Company', 'Document', 'Page', 'Paper emailed'];

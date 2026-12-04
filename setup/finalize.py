@@ -13,7 +13,7 @@ import glob
 import html
 import re
 
-SITE = 'https://nutranoveladdtives-website.vercel.app'
+SITE = 'https://www.nutranovel.com'
 
 
 def head_tags(page, s):
