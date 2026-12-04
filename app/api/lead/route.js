@@ -2,6 +2,7 @@
 // Every lead is written to the Vercel function logs. Set LEAD_WEBHOOK_URL in the Vercel project
 // (the Google Apps Script web app in setup/google-sheet-leads.gs) to log it to the sheet and email sales@nutranovel.com.
 import { BROCHURE_PDFS } from '../../../lib/brochures';
+import { getProducts } from '../../../lib/products';
 
 const clip = (v, n) => String(v || '').trim().slice(0, n);
 
@@ -27,6 +28,9 @@ export async function POST(req) {
 
   // catalogue / brochure requests: attach the matching PDF (looked up here, never taken from the browser)
   if (!lead.file && BROCHURE_PDFS[lead.document]) lead.file = BROCHURE_PDFS[lead.document];
+  if (!lead.file) {
+    try { lead.file = (await getProducts()).find(p => p.brochure === lead.document)?.brochurePath || ''; } catch (err) { console.error('[lead] products', err.message); }
+  }
 
   console.log('[lead]', JSON.stringify(lead));
   let emailed = false;

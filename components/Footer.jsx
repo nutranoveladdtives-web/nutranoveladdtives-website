@@ -1,5 +1,7 @@
+import { getSettings, tel } from '../lib/settings';
 /* Site footer (newsletter, links, contact). */
-export default function Footer() {
+export default async function Footer() {
+  const s = await getSettings();
   return (
     <footer className="ftr">
       <div className="ftr__glow" aria-hidden="true" />
@@ -13,19 +15,19 @@ export default function Footer() {
             </a>
             <p className="ftr__tag">Additives that express naturally</p>
             <div className="ftr__socials">
-              <a className="ftr__social" href="https://www.linkedin.com/company/70073176" target="_blank" rel="noopener" aria-label="Nutranovel on LinkedIn">
+              <a className="ftr__social" href={s.linkedin} target="_blank" rel="noopener" aria-label="Nutranovel on LinkedIn">
                 <svg className="ic">
                   <use href="#i-linkedin" />
                 </svg>
               </a>
               {" "}
-              <a className="ftr__social" href="mailto:sales@nutranovel.com" aria-label="Email Nutranovel">
+              <a className="ftr__social" href={`mailto:${s.salesEmail}`} aria-label="Email Nutranovel">
                 <svg className="ic">
                   <use href="#i-mail" />
                 </svg>
               </a>
               {" "}
-              <a className="ftr__social" href="tel:+919892627362" aria-label="Call Nutranovel">
+              <a className="ftr__social" href={tel(s.phone)} aria-label="Call Nutranovel">
                 <svg className="ic">
                   <use href="#i-phone" />
                 </svg>
@@ -75,7 +77,7 @@ export default function Footer() {
                 <a href="/about-us">About Us</a>
               </li>
               <li>
-                <a href="mailto:sales@nutranovel.com">Reach Us</a>
+                <a href={`mailto:${s.salesEmail}`}>Reach Us</a>
               </li>
             </ul>
           </div>
@@ -119,7 +121,7 @@ export default function Footer() {
                     <use href="#i-pin" />
                   </svg>
                 </span>
-                <span>Babosa Industrial Park, A-8, Building A, B, C, Bhiwandi, Maharashtra 421302, India</span>
+                <span>{s.address}</span>
               </li>
               <li>
                 <span className="ftr__chip">
@@ -127,7 +129,7 @@ export default function Footer() {
                     <use href="#i-mail" />
                   </svg>
                 </span>
-                <a href="mailto:sales@nutranovel.com">sales@nutranovel.com</a>
+                <a href={`mailto:${s.salesEmail}`}>{s.salesEmail}</a>
               </li>
             </ul>
           </div>

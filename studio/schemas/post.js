@@ -1,11 +1,5 @@
 import { defineField, defineType, defineArrayMember } from 'sanity';
 
-export const PRODUCTS = [
-  { title: 'ProKooL®', value: 'prokool' }, { title: 'Lamissure®', value: 'lamissure' },
-  { title: 'Lamissure® Plus', value: 'lamissure-plus' }, { title: 'Immunance™', value: 'immunance' },
-  { title: 'Metasync™', value: 'metasync' }, { title: 'Nutra1', value: 'nutra1' },
-  { title: 'Nutra8', value: 'nutra8' }, { title: 'PathOBlock™', value: 'pathoblock' },
-];
 export const CATEGORIES = ['Poultry', 'Swine', 'Aquaculture', 'One Health'];
 
 export default defineType({
@@ -60,8 +54,8 @@ export default defineType({
         }),
         defineArrayMember({
           type: 'object', name: 'productCard', title: 'Featured product card',
-          fields: [{ name: 'product', type: 'string', title: 'Product', options: { list: PRODUCTS }, validation: r => r.required() }],
-          preview: { select: { title: 'product' }, prepare: ({ title }) => ({ title: `Featured product: ${title}` }) },
+          fields: [{ name: 'productRef', type: 'reference', to: [{ type: 'product' }], title: 'Product', validation: r => r.required() }],
+          preview: { select: { title: 'productRef.name' }, prepare: ({ title }) => ({ title: `Featured product: ${title || ''}` }) },
         }),
         defineArrayMember({
           type: 'object', name: 'faq', title: 'FAQ (questions & answers)',

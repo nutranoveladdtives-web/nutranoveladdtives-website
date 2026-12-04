@@ -1,5 +1,7 @@
+import { getSettings, tel } from '../lib/settings';
 /* "Can't find what you're looking for?" call-to-action (home page and product pages). */
-export default function ExpertCta({ id = 'contact' }) {
+export default async function ExpertCta({ id = 'contact' }) {
+  const s = await getSettings();
   return (
     <section className="sec sec--tight" id={id}>
       <div className="wrap">
@@ -14,18 +16,18 @@ export default function ExpertCta({ id = 'contact' }) {
             </p>
           </div>
           <div className="cta__acts">
-            <a className="btn btn--solid" href="mailto:sales@nutranovel.com">
+            <a className="btn btn--solid" href={`mailto:${s.salesEmail}`}>
               Talk to Our Experts{" "}
               <svg className="ic ic--sm">
                 <use href="#i-chat" />
               </svg>
             </a>
             {" "}
-            <a className="btn btn--line" href="tel:+919892627362">
+            <a className="btn btn--line" href={tel(s.phone)}>
               <svg className="ic ic--sm">
                 <use href="#i-phone" />
               </svg>
-              +91 98926 27362
+              {s.phone}
             </a>
           </div>
         </div>

@@ -1,5 +1,9 @@
+import { Fragment } from 'react';
+import { getSettings } from '../lib/settings';
+import { getProducts, searchMap } from '../lib/products';
 /* Site header, search bar and mobile drawer. `active` is the top-menu label of the current page. */
-export default function Header({ active, home = false }) {
+export default async function Header({ active, home = false }) {
+  const [s, products] = await Promise.all([getSettings(), getProducts()]);
   const on = label => (label === active ? ' is-on' : '');
   const cur = label => (label === active ? 'page' : undefined);
   return (
@@ -84,45 +88,15 @@ export default function Header({ active, home = false }) {
                 <div className="dd__col">
                   <p className="dd__label">Products</p>
                   <div className="dd__grid">
-                    <a className="dd__p" href="/prokool">
-                      <i />
-                      ProKooL
-                    </a>
-                    {" "}
-                    <a className="dd__p" href="/lamissure">
-                      <i />
-                      Lamissure
-                    </a>
-                    {" "}
-                    <a className="dd__p" href="/lamissure-plus">
-                      <i />
-                      Lamissure Plus
-                    </a>
-                    {" "}
-                    <a className="dd__p" href="/immunance">
-                      <i />
-                      Immunance
-                    </a>
-                    {" "}
-                    <a className="dd__p" href="/metasync">
-                      <i />
-                      Metasync
-                    </a>
-                    {" "}
-                    <a className="dd__p" href="/nutra1">
-                      <i />
-                      Nutra1
-                    </a>
-                    {" "}
-                    <a className="dd__p" href="/nutra8">
-                      <i />
-                      Nutra8
-                    </a>
-                    {" "}
-                    <a className="dd__p" href="/pathoblock">
-                      <i />
-                      PathOBlock
-                    </a>
+                    {products.map((p, i) => (
+                      <Fragment key={p.route}>
+                        {i > 0 && " "}
+                        <a className="dd__p" href={`/${p.route}`}>
+                          <i />
+                          {p.name}
+                        </a>
+                      </Fragment>
+                    ))}
                   </div>
                   <a className="dd__all" href="/solutions#products">
                     View all products{" "}
@@ -219,7 +193,7 @@ export default function Header({ active, home = false }) {
             </svg>
           </button>
           {" "}
-          <a className="btn btn--solid btn--sm hdr__cta" href="mailto:sales@nutranovel.com">
+          <a className="btn btn--solid btn--sm hdr__cta" href={`mailto:${s.salesEmail}`}>
             <svg className="ic ic--sm">
               <use href="#i-phone" />
             </svg>
@@ -239,7 +213,7 @@ export default function Header({ active, home = false }) {
             <use href="#i-search" />
           </svg>
           {" "}
-          <input type="search" id="searchInput" placeholder="Search solutions, species, research…" aria-label="Search the site" />
+          <input type="search" id="searchInput" placeholder="Search solutions, species, research…" aria-label="Search the site" data-products={JSON.stringify(searchMap(products))} />
           {" "}
           <span className="searchbar__hint">
             Try:{" "}
@@ -299,21 +273,12 @@ export default function Header({ active, home = false }) {
               {" "}
               <a href="/solutions?species=companion">Companion Animal</a>
               <p className="drawer__label">Products</p>
-              <a href="/prokool">ProKooL</a>
-              {" "}
-              <a href="/lamissure">Lamissure</a>
-              {" "}
-              <a href="/lamissure-plus">Lamissure Plus</a>
-              {" "}
-              <a href="/immunance">Immunance</a>
-              {" "}
-              <a href="/metasync">Metasync</a>
-              {" "}
-              <a href="/nutra1">Nutra1</a>
-              {" "}
-              <a href="/nutra8">Nutra8</a>
-              {" "}
-              <a href="/pathoblock">PathOBlock</a>
+              {products.map((p, i) => (
+                <Fragment key={p.route}>
+                  {i > 0 && " "}
+                  <a href={`/${p.route}`}>{p.name}</a>
+                </Fragment>
+              ))}
             </div>
           </details>
           <a href="/distribution-network">
@@ -359,7 +324,7 @@ export default function Header({ active, home = false }) {
             </div>
           </details>
         </nav>
-        <a className="btn btn--solid btn--block" href="mailto:sales@nutranovel.com">
+        <a className="btn btn--solid btn--block" href={`mailto:${s.salesEmail}`}>
           Reach Us{" "}
           <svg className="ic ic--sm">
             <use href="#i-arrow" />

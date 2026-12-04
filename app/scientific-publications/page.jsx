@@ -3,11 +3,16 @@ import ExpertCta from '../../components/ExpertCta';
 import { pageMeta } from '../../lib/seo';
 import '../../styles/pubs.css';
 import { preload } from 'react-dom';
+import { getPublications } from '../../lib/research';
 
 export const viewport = { themeColor: '#0B3A33' };
 export const metadata = pageMeta({"title": "Scientific Publications — Knowledge Hub — Nutranovel Additives", "description": "Peer-reviewed research papers by the Nutranovel Additives research and development team.", "path": "/scientific-publications"});
 
-export default function ScientificPublicationsPage() {
+export default async function ScientificPublicationsPage() {
+  const pubs = await getPublications();
+  const journals = [...new Set(pubs.map(p => p.journal))];
+  const years = [...new Set(pubs.map(p => p.year))].sort((a, b) => b - a);
+  const span = years.length > 1 ? `${years.at(-1)}–${years[0]}` : String(years[0] || '');
   preload("/assets/img/rd-lab.jpg", { as: 'image' });
   return (
     <Shell pageClass="sp-page" active="Knowledge Hub" toast scripts={["chrome", "pubs", "news"]}
@@ -114,15 +119,15 @@ export default function ScientificPublicationsPage() {
               </h1>
               <ul className="sph__stats up" style={{ "--d": "4" }}>
                 <li>
-                  <b>5</b>
+                  <b>{pubs.length}</b>
                   <span>Publications</span>
                 </li>
                 <li>
-                  <b>4</b>
+                  <b>{journals.length}</b>
                   <span>Journals</span>
                 </li>
                 <li>
-                  <b>2024–2026</b>
+                  <b>{span}</b>
                   <span>Years</span>
                 </li>
               </ul>
@@ -155,10 +160,7 @@ export default function ScientificPublicationsPage() {
                 Published in
               </p>
               <ul className="sph__j">
-                <li>Animal Bioscience</li>
-                <li>International Journal of Advanced Biochemistry Research</li>
-                <li>Agricultural Science Digest</li>
-                <li>International Journal of Poultry Science</li>
+                {journals.map(j => <li key={j}>{j}</li>)}
               </ul>
             </aside>
           </div>
@@ -171,357 +173,64 @@ export default function ScientificPublicationsPage() {
             <div className="spf rv" role="group" aria-label="Filter by year">
               <button type="button" className="is-on" aria-pressed="true" data-y="all">
                 All{" "}
-                <i>5</i>
+                <i>{pubs.length}</i>
               </button>
-              <button type="button" aria-pressed="false" data-y="2026">
-                2026{" "}
-                <i>2</i>
-              </button>
-              <button type="button" aria-pressed="false" data-y="2025">
-                2025{" "}
-                <i>2</i>
-              </button>
-              <button type="button" aria-pressed="false" data-y="2024">
-                2024{" "}
-                <i>1</i>
-              </button>
+              {years.map(y => (
+                <button type="button" aria-pressed="false" data-y={y} key={y}>
+                  {y}{" "}
+                  <i>{pubs.filter(p => p.year === y).length}</i>
+                </button>
+              ))}
             </div>
             <div className="spl__list" id="spList">
-              <article className="spc spc--l rv" data-year="2026">
-                <figure className="spc__pic">
-                  <img src="/assets/img/pp/lamissureplus-b1.jpg" alt="Bacterial colonies growing in a petri dish" loading="lazy" />
-                </figure>
-                <div className="spc__card">
-                  <span className="spc__yr" aria-label="Published 2026">
-                    <b>20</b>
-                    <b>26</b>
-                  </span>
-                  <p className="spc__j">
-                    <svg>
-                      <use href="#sp-journal" />
-                    </svg>
-                    Animal Bioscience
-                  </p>
-                  <h2 className="spc__t">
-                    <button type="button" data-lead="Protective and therapeutic efficacy of phytogenic botanical blend and multi-strain probiotic in Avian Pathogenic Escherichia coli-challenged broilers" data-file="/assets/docs/papers/animbio-2026-pbb-apec-broilers.pdf">
-                      Protective and therapeutic efficacy of phytogenic botanical blend and multi-strain probiotic in Avian Pathogenic Escherichia coli-challenged broilers
+              {pubs.map((p, i) => (
+                <article className={`spc spc--${i % 2 ? 'r' : 'l'} rv`} data-year={p.year} key={p.file}>
+                  <figure className="spc__pic">
+                    <img src={p.src} alt={p.alt} loading="lazy" />
+                  </figure>
+                  <div className="spc__card">
+                    <span className="spc__yr" aria-label={`Published ${p.year}`}>
+                      <b>{String(p.year).slice(0, 2)}</b>
+                      <b>{String(p.year).slice(2)}</b>
+                    </span>
+                    <p className="spc__j">
+                      <svg>
+                        <use href="#sp-journal" />
+                      </svg>
+                      {p.journal}
+                    </p>
+                    <h2 className="spc__t">
+                      <button type="button" data-lead={p.title} data-file={p.path}>
+                        {p.title}
+                      </button>
+                    </h2>
+                    <p className="spc__a">
+                      <svg>
+                        <use href="#sp-people" />
+                      </svg>
+                      {p.authors}
+                    </p>
+                    <i className="spc__rule" aria-hidden="true" />
+                    {p.keywords.length > 0 && (
+                      <ul className="spc__tags" aria-label="Keywords">
+                        {p.keywords.map(k => (
+                          <li key={k}>
+                            <button type="button" data-lead={p.title} data-file={p.path}>
+                              #{k.replace(/^#/, '')}
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <button className="spc__get" type="button" data-lead={p.title} data-file={p.path} aria-label={`Request the full paper: ${p.journal} (${p.year})`}>
+                      <svg>
+                        <use href="#sp-mail" />
+                      </svg>
+                      Request Full Paper
                     </button>
-                  </h2>
-                  <p className="spc__a">
-                    <svg>
-                      <use href="#sp-people" />
-                    </svg>
-                    Guha A. A., Barsinge P. H., Junnuru B. C., Kini A. C.
-                  </p>
-                  <i className="spc__rule" aria-hidden="true" />
-                  <ul className="spc__tags" aria-label="Keywords">
-                    <li>
-                      <button type="button" data-lead="Protective and therapeutic efficacy of phytogenic botanical blend and multi-strain probiotic in Avian Pathogenic Escherichia coli-challenged broilers" data-file="/assets/docs/papers/animbio-2026-pbb-apec-broilers.pdf">
-                        #Avian Pathogenic Escherichia coli
-                      </button>
-                    </li>
-                    <li>
-                      <button type="button" data-lead="Protective and therapeutic efficacy of phytogenic botanical blend and multi-strain probiotic in Avian Pathogenic Escherichia coli-challenged broilers" data-file="/assets/docs/papers/animbio-2026-pbb-apec-broilers.pdf">
-                        #Broilers
-                      </button>
-                    </li>
-                    <li>
-                      <button type="button" data-lead="Protective and therapeutic efficacy of phytogenic botanical blend and multi-strain probiotic in Avian Pathogenic Escherichia coli-challenged broilers" data-file="/assets/docs/papers/animbio-2026-pbb-apec-broilers.pdf">
-                        #Growth Performance
-                      </button>
-                    </li>
-                    <li>
-                      <button type="button" data-lead="Protective and therapeutic efficacy of phytogenic botanical blend and multi-strain probiotic in Avian Pathogenic Escherichia coli-challenged broilers" data-file="/assets/docs/papers/animbio-2026-pbb-apec-broilers.pdf">
-                        #Hematology
-                      </button>
-                    </li>
-                    <li>
-                      <button type="button" data-lead="Protective and therapeutic efficacy of phytogenic botanical blend and multi-strain probiotic in Avian Pathogenic Escherichia coli-challenged broilers" data-file="/assets/docs/papers/animbio-2026-pbb-apec-broilers.pdf">
-                        #Phytogenic Botanical Blend
-                      </button>
-                    </li>
-                    <li>
-                      <button type="button" data-lead="Protective and therapeutic efficacy of phytogenic botanical blend and multi-strain probiotic in Avian Pathogenic Escherichia coli-challenged broilers" data-file="/assets/docs/papers/animbio-2026-pbb-apec-broilers.pdf">
-                        #Prophylactic
-                      </button>
-                    </li>
-                  </ul>
-                  <button className="spc__get" type="button" data-lead="Protective and therapeutic efficacy of phytogenic botanical blend and multi-strain probiotic in Avian Pathogenic Escherichia coli-challenged broilers" data-file="/assets/docs/papers/animbio-2026-pbb-apec-broilers.pdf" aria-label="Request the full paper: Animal Bioscience (2026)">
-                    <svg>
-                      <use href="#sp-mail" />
-                    </svg>
-                    Request Full Paper
-                  </button>
-                </div>
-              </article>
-              <article className="spc spc--r rv" data-year="2026">
-                <figure className="spc__pic">
-                  <img src="/assets/img/pp/lamissureplus-b2.jpg" alt="Researcher examining samples under a microscope" loading="lazy" />
-                </figure>
-                <div className="spc__card">
-                  <span className="spc__yr" aria-label="Published 2026">
-                    <b>20</b>
-                    <b>26</b>
-                  </span>
-                  <p className="spc__j">
-                    <svg>
-                      <use href="#sp-journal" />
-                    </svg>
-                    International Journal of Advanced Biochemistry Research
-                  </p>
-                  <h2 className="spc__t">
-                    <button type="button" data-lead="Dietary Phytogenic Botanical Blend (PBB) modulates intestinal barrier integrity and histopathological goblet cell–mucin dynamics in broiler" data-file="/assets/docs/papers/ijabr-2026-pbb-intestinal-barrier.pdf">
-                      Dietary Phytogenic Botanical Blend (PBB) modulates intestinal barrier integrity and histopathological goblet cell–mucin dynamics in broiler
-                    </button>
-                  </h2>
-                  <p className="spc__a">
-                    <svg>
-                      <use href="#sp-people" />
-                    </svg>
-                    Junnuru B. C., Barsinge P. H., Guha A. A., Kini A. C.
-                  </p>
-                  <i className="spc__rule" aria-hidden="true" />
-                  <ul className="spc__tags" aria-label="Keywords">
-                    <li>
-                      <button type="button" data-lead="Dietary Phytogenic Botanical Blend (PBB) modulates intestinal barrier integrity and histopathological goblet cell–mucin dynamics in broiler" data-file="/assets/docs/papers/ijabr-2026-pbb-intestinal-barrier.pdf">
-                        #Phytogenic botanical blend
-                      </button>
-                    </li>
-                    <li>
-                      <button type="button" data-lead="Dietary Phytogenic Botanical Blend (PBB) modulates intestinal barrier integrity and histopathological goblet cell–mucin dynamics in broiler" data-file="/assets/docs/papers/ijabr-2026-pbb-intestinal-barrier.pdf">
-                        #broiler
-                      </button>
-                    </li>
-                    <li>
-                      <button type="button" data-lead="Dietary Phytogenic Botanical Blend (PBB) modulates intestinal barrier integrity and histopathological goblet cell–mucin dynamics in broiler" data-file="/assets/docs/papers/ijabr-2026-pbb-intestinal-barrier.pdf">
-                        #conventional synbiotic
-                      </button>
-                    </li>
-                    <li>
-                      <button type="button" data-lead="Dietary Phytogenic Botanical Blend (PBB) modulates intestinal barrier integrity and histopathological goblet cell–mucin dynamics in broiler" data-file="/assets/docs/papers/ijabr-2026-pbb-intestinal-barrier.pdf">
-                        #mucin
-                      </button>
-                    </li>
-                    <li>
-                      <button type="button" data-lead="Dietary Phytogenic Botanical Blend (PBB) modulates intestinal barrier integrity and histopathological goblet cell–mucin dynamics in broiler" data-file="/assets/docs/papers/ijabr-2026-pbb-intestinal-barrier.pdf">
-                        #goblet cells
-                      </button>
-                    </li>
-                    <li>
-                      <button type="button" data-lead="Dietary Phytogenic Botanical Blend (PBB) modulates intestinal barrier integrity and histopathological goblet cell–mucin dynamics in broiler" data-file="/assets/docs/papers/ijabr-2026-pbb-intestinal-barrier.pdf">
-                        #tight junction proteins
-                      </button>
-                    </li>
-                  </ul>
-                  <button className="spc__get" type="button" data-lead="Dietary Phytogenic Botanical Blend (PBB) modulates intestinal barrier integrity and histopathological goblet cell–mucin dynamics in broiler" data-file="/assets/docs/papers/ijabr-2026-pbb-intestinal-barrier.pdf" aria-label="Request the full paper: International Journal of Advanced Biochemistry Research (2026)">
-                    <svg>
-                      <use href="#sp-mail" />
-                    </svg>
-                    Request Full Paper
-                  </button>
-                </div>
-              </article>
-              <article className="spc spc--l rv" data-year="2025">
-                <figure className="spc__pic">
-                  <img src="/assets/img/pp/lamissure-b1.jpg" alt="Laboratory microscope" loading="lazy" />
-                </figure>
-                <div className="spc__card">
-                  <span className="spc__yr" aria-label="Published 2025">
-                    <b>20</b>
-                    <b>25</b>
-                  </span>
-                  <p className="spc__j">
-                    <svg>
-                      <use href="#sp-journal" />
-                    </svg>
-                    International Journal of Advanced Biochemistry Research
-                  </p>
-                  <h2 className="spc__t">
-                    <button type="button" data-lead="Efficacy of a bioactive botanical blend in enhancing gut integrity and productivity in broiler" data-file="/assets/docs/papers/ijabr-2025-botanical-blend-gut-integrity.pdf">
-                      Efficacy of a bioactive botanical blend in enhancing gut integrity and productivity in broiler
-                    </button>
-                  </h2>
-                  <p className="spc__a">
-                    <svg>
-                      <use href="#sp-people" />
-                    </svg>
-                    Barsinge P. H., Guha A. A., Junnuru B. C., Merchant H. T., Kini A. C.
-                  </p>
-                  <i className="spc__rule" aria-hidden="true" />
-                  <ul className="spc__tags" aria-label="Keywords">
-                    <li>
-                      <button type="button" data-lead="Efficacy of a bioactive botanical blend in enhancing gut integrity and productivity in broiler" data-file="/assets/docs/papers/ijabr-2025-botanical-blend-gut-integrity.pdf">
-                        #Bioactive botanical blend
-                      </button>
-                    </li>
-                    <li>
-                      <button type="button" data-lead="Efficacy of a bioactive botanical blend in enhancing gut integrity and productivity in broiler" data-file="/assets/docs/papers/ijabr-2025-botanical-blend-gut-integrity.pdf">
-                        #standard symbiotic
-                      </button>
-                    </li>
-                    <li>
-                      <button type="button" data-lead="Efficacy of a bioactive botanical blend in enhancing gut integrity and productivity in broiler" data-file="/assets/docs/papers/ijabr-2025-botanical-blend-gut-integrity.pdf">
-                        #broilers
-                      </button>
-                    </li>
-                    <li>
-                      <button type="button" data-lead="Efficacy of a bioactive botanical blend in enhancing gut integrity and productivity in broiler" data-file="/assets/docs/papers/ijabr-2025-botanical-blend-gut-integrity.pdf">
-                        #villus height to crypt depth ratio
-                      </button>
-                    </li>
-                    <li>
-                      <button type="button" data-lead="Efficacy of a bioactive botanical blend in enhancing gut integrity and productivity in broiler" data-file="/assets/docs/papers/ijabr-2025-botanical-blend-gut-integrity.pdf">
-                        #carcass traits
-                      </button>
-                    </li>
-                    <li>
-                      <button type="button" data-lead="Efficacy of a bioactive botanical blend in enhancing gut integrity and productivity in broiler" data-file="/assets/docs/papers/ijabr-2025-botanical-blend-gut-integrity.pdf">
-                        #gut health
-                      </button>
-                    </li>
-                  </ul>
-                  <button className="spc__get" type="button" data-lead="Efficacy of a bioactive botanical blend in enhancing gut integrity and productivity in broiler" data-file="/assets/docs/papers/ijabr-2025-botanical-blend-gut-integrity.pdf" aria-label="Request the full paper: International Journal of Advanced Biochemistry Research (2025)">
-                    <svg>
-                      <use href="#sp-mail" />
-                    </svg>
-                    Request Full Paper
-                  </button>
-                </div>
-              </article>
-              <article className="spc spc--r rv" data-year="2025">
-                <figure className="spc__pic">
-                  <img src="/assets/img/prokool/benefit-sol.jpg" alt="Hens drinking from a water basin" loading="lazy" />
-                </figure>
-                <div className="spc__card">
-                  <span className="spc__yr" aria-label="Published 2025">
-                    <b>20</b>
-                    <b>25</b>
-                  </span>
-                  <p className="spc__j">
-                    <svg>
-                      <use href="#sp-journal" />
-                    </svg>
-                    Agricultural Science Digest
-                  </p>
-                  <h2 className="spc__t">
-                    <button type="button" data-lead="Mitigating Effect of Phytogenic Plant Extracts on Heat Induced Stress in Broilers" data-file="/assets/docs/papers/asd-2025-phytogenic-extracts-heat-stress.pdf">
-                      Mitigating Effect of Phytogenic Plant Extracts on Heat Induced Stress in Broilers
-                    </button>
-                  </h2>
-                  <p className="spc__a">
-                    <svg>
-                      <use href="#sp-people" />
-                    </svg>
-                    Merchant H. T., Barsinge P. H., Junnuru B. C., Guha A. A., Kini A. C.
-                  </p>
-                  <i className="spc__rule" aria-hidden="true" />
-                  <ul className="spc__tags" aria-label="Keywords">
-                    <li>
-                      <button type="button" data-lead="Mitigating Effect of Phytogenic Plant Extracts on Heat Induced Stress in Broilers" data-file="/assets/docs/papers/asd-2025-phytogenic-extracts-heat-stress.pdf">
-                        #Broiler chicks
-                      </button>
-                    </li>
-                    <li>
-                      <button type="button" data-lead="Mitigating Effect of Phytogenic Plant Extracts on Heat Induced Stress in Broilers" data-file="/assets/docs/papers/asd-2025-phytogenic-extracts-heat-stress.pdf">
-                        #Growth performance
-                      </button>
-                    </li>
-                    <li>
-                      <button type="button" data-lead="Mitigating Effect of Phytogenic Plant Extracts on Heat Induced Stress in Broilers" data-file="/assets/docs/papers/asd-2025-phytogenic-extracts-heat-stress.pdf">
-                        #Haematological parameters
-                      </button>
-                    </li>
-                    <li>
-                      <button type="button" data-lead="Mitigating Effect of Phytogenic Plant Extracts on Heat Induced Stress in Broilers" data-file="/assets/docs/papers/asd-2025-phytogenic-extracts-heat-stress.pdf">
-                        #Heat stress
-                      </button>
-                    </li>
-                    <li>
-                      <button type="button" data-lead="Mitigating Effect of Phytogenic Plant Extracts on Heat Induced Stress in Broilers" data-file="/assets/docs/papers/asd-2025-phytogenic-extracts-heat-stress.pdf">
-                        #HSP70
-                      </button>
-                    </li>
-                    <li>
-                      <button type="button" data-lead="Mitigating Effect of Phytogenic Plant Extracts on Heat Induced Stress in Broilers" data-file="/assets/docs/papers/asd-2025-phytogenic-extracts-heat-stress.pdf">
-                        #Stress biomarkers
-                      </button>
-                    </li>
-                  </ul>
-                  <button className="spc__get" type="button" data-lead="Mitigating Effect of Phytogenic Plant Extracts on Heat Induced Stress in Broilers" data-file="/assets/docs/papers/asd-2025-phytogenic-extracts-heat-stress.pdf" aria-label="Request the full paper: Agricultural Science Digest (2025)">
-                    <svg>
-                      <use href="#sp-mail" />
-                    </svg>
-                    Request Full Paper
-                  </button>
-                </div>
-              </article>
-              <article className="spc spc--l rv" data-year="2024">
-                <figure className="spc__pic">
-                  <img src="/assets/img/prokool/broilers.jpg" alt="A flock of broiler chickens" loading="lazy" />
-                </figure>
-                <div className="spc__card">
-                  <span className="spc__yr" aria-label="Published 2024">
-                    <b>20</b>
-                    <b>24</b>
-                  </span>
-                  <p className="spc__j">
-                    <svg>
-                      <use href="#sp-journal" />
-                    </svg>
-                    International Journal of Poultry Science
-                  </p>
-                  <h2 className="spc__t">
-                    <button type="button" data-lead="The Efficacy of a Phytogenic Blend Against Induced Heat Stress in Broilers" data-file="/assets/docs/papers/ijps-2024-phytogenic-blend-heat-stress.pdf">
-                      The Efficacy of a Phytogenic Blend Against Induced Heat Stress in Broilers
-                    </button>
-                  </h2>
-                  <p className="spc__a">
-                    <svg>
-                      <use href="#sp-people" />
-                    </svg>
-                    Junnuru B., Merchant H., Barsinge P., Kini A., Suryawanshi D.
-                  </p>
-                  <i className="spc__rule" aria-hidden="true" />
-                  <ul className="spc__tags" aria-label="Keywords">
-                    <li>
-                      <button type="button" data-lead="The Efficacy of a Phytogenic Blend Against Induced Heat Stress in Broilers" data-file="/assets/docs/papers/ijps-2024-phytogenic-blend-heat-stress.pdf">
-                        #Broiler chicks
-                      </button>
-                    </li>
-                    <li>
-                      <button type="button" data-lead="The Efficacy of a Phytogenic Blend Against Induced Heat Stress in Broilers" data-file="/assets/docs/papers/ijps-2024-phytogenic-blend-heat-stress.pdf">
-                        #growth performance
-                      </button>
-                    </li>
-                    <li>
-                      <button type="button" data-lead="The Efficacy of a Phytogenic Blend Against Induced Heat Stress in Broilers" data-file="/assets/docs/papers/ijps-2024-phytogenic-blend-heat-stress.pdf">
-                        #heat stress
-                      </button>
-                    </li>
-                    <li>
-                      <button type="button" data-lead="The Efficacy of a Phytogenic Blend Against Induced Heat Stress in Broilers" data-file="/assets/docs/papers/ijps-2024-phytogenic-blend-heat-stress.pdf">
-                        #hematological parameters
-                      </button>
-                    </li>
-                    <li>
-                      <button type="button" data-lead="The Efficacy of a Phytogenic Blend Against Induced Heat Stress in Broilers" data-file="/assets/docs/papers/ijps-2024-phytogenic-blend-heat-stress.pdf">
-                        #HSP70
-                      </button>
-                    </li>
-                    <li>
-                      <button type="button" data-lead="The Efficacy of a Phytogenic Blend Against Induced Heat Stress in Broilers" data-file="/assets/docs/papers/ijps-2024-phytogenic-blend-heat-stress.pdf">
-                        #stress biomarkers
-                      </button>
-                    </li>
-                  </ul>
-                  <button className="spc__get" type="button" data-lead="The Efficacy of a Phytogenic Blend Against Induced Heat Stress in Broilers" data-file="/assets/docs/papers/ijps-2024-phytogenic-blend-heat-stress.pdf" aria-label="Request the full paper: International Journal of Poultry Science (2024)">
-                    <svg>
-                      <use href="#sp-mail" />
-                    </svg>
-                    Request Full Paper
-                  </button>
-                </div>
-              </article>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>

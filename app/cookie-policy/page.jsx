@@ -1,9 +1,11 @@
 import Shell from '../../components/Shell';
 import { pageMeta } from '../../lib/seo';
+import { getSettings } from '../../lib/settings';
 
 export const metadata = pageMeta({"title": "Cookie Policy — Nutranovel Additives", "description": "What cookies we use and how you can control them.", "path": "/cookie-policy"});
 
-export default function CookiePolicyPage() {
+export default async function CookiePolicyPage() {
+  const s = await getSettings();
   return (
     <Shell pageClass="legal-page" legal scripts={["news"]}>
       <main id="main">
@@ -93,7 +95,7 @@ export default function CookiePolicyPage() {
                 For details on how we handle personal data, see our{" "}
                 <a href="/privacy-policy">Privacy Policy</a>
                 , or contact us at{" "}
-                <a href="mailto:sales@nutranovel.com">sales@nutranovel.com</a>
+                <a href={`mailto:${s.salesEmail}`}>{s.salesEmail}</a>
                 .
               </p>
             </section>

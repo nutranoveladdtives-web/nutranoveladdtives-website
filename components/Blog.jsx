@@ -10,7 +10,9 @@ const CATEGORIES = ['Poultry', 'Swine', 'Aquaculture', 'One Health'];
 // species names in titles are set in italics, as in the original articles
 const Title = ({ t }) => t.split(/(E\. coli)/).map((x, i) => (i % 2 ? <em key={i}>{x}</em> : x));
 
-const FIELDS = `title, "slug": slug.current, category, badge, excerpt, mainImage, publishedAt, body, mins`;
+// product cards in articles point at a product document; older ones stored the product's web address
+const FIELDS = `title, "slug": slug.current, category, badge, excerpt, mainImage, publishedAt, mins,
+  body[]{ ..., _type == "productCard" => { "product": coalesce(productRef->slug.current, product) } }`;
 export async function getPosts() {
   const list = await sanity(`*[_type == "post" && defined(slug.current)] | order(publishedAt desc, order asc) { ${FIELDS} }`);
   return list.map(p => ({

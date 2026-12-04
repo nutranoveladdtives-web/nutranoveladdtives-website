@@ -1,5 +1,5 @@
 import { img } from '../lib/sanity';
-import data from '../content/products.json';
+import { getProduct } from '../lib/products';
 
 /* Renders Sanity rich text (blog articles) to the same HTML the original articles used, so blog.css still applies. */
 // same anchors as the original articles: lowercase, every other character run becomes '-', at most 60 characters
@@ -63,15 +63,15 @@ function List({ l }) {
   return <L>{l.items.map(it => <li key={it.b._key}><Spans block={it.b} />{it.sub.map(s => <List l={s} key={s._key} />)}</li>)}</L>;
 }
 
-function ProductCard({ product }) {
-  const p = data.products[product];
+async function ProductCard({ product }) {
+  const p = product && await getProduct(product);
   if (!p) return null;
   return (
-    <a className="bprod" href={`/${product}`}>
-      <span className="bprod__img"><img src={p.hero[0]} alt={`${p.name.replace(/<[^>]+>/g, '')} pack`} loading="lazy" /></span>
+    <a className="bprod" href={`/${p.route}`}>
+      <span className="bprod__img">{p.hero[0] && <img src={p.hero[0]} alt={`${p.display} pack`} loading="lazy" />}</span>
       <span className="bprod__txt">
         <small>Featured Solution</small>
-        <b dangerouslySetInnerHTML={{ __html: p.name }} />
+        <b>{p.display}</b>
         <span>{p.headline}</span>
         <em>View Product <svg className="ic ic--sm"><use href="#i-arrow" /></svg></em>
       </span>

@@ -1,9 +1,11 @@
 import Shell from '../../components/Shell';
 import { pageMeta } from '../../lib/seo';
+import { getSettings } from '../../lib/settings';
 
 export const metadata = pageMeta({"title": "Disclaimer — Nutranovel Additives", "description": "Important information about the content on this website.", "path": "/disclaimer"});
 
-export default function DisclaimerPage() {
+export default async function DisclaimerPage() {
+  const s = await getSettings();
   return (
     <Shell pageClass="legal-page" legal scripts={["news"]}>
       <main id="main">
@@ -88,7 +90,7 @@ export default function DisclaimerPage() {
               <h2>Contact</h2>
               <p>
                 If you have questions about this disclaimer, contact us at{" "}
-                <a href="mailto:sales@nutranovel.com">sales@nutranovel.com</a>
+                <a href={`mailto:${s.salesEmail}`}>{s.salesEmail}</a>
                 .
               </p>
             </section>

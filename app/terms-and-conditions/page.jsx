@@ -1,9 +1,11 @@
 import Shell from '../../components/Shell';
 import { pageMeta } from '../../lib/seo';
+import { getSettings } from '../../lib/settings';
 
 export const metadata = pageMeta({"title": "Terms & Conditions — Nutranovel Additives", "description": "The terms that apply when you use the Nutranovel website.", "path": "/terms-and-conditions"});
 
-export default function TermsAndConditionsPage() {
+export default async function TermsAndConditionsPage() {
+  const s = await getSettings();
   return (
     <Shell pageClass="legal-page" legal scripts={["news"]}>
       <main id="main">
@@ -115,7 +117,7 @@ export default function TermsAndConditionsPage() {
               <h2>Contact</h2>
               <p>
                 Questions about these terms can be sent to{" "}
-                <a href="mailto:sales@nutranovel.com">sales@nutranovel.com</a>
+                <a href={`mailto:${s.salesEmail}`}>{s.salesEmail}</a>
                 .
               </p>
             </section>

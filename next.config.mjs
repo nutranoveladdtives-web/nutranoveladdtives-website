@@ -17,7 +17,8 @@ const nextConfig = {
     ];
   },
   async headers() {
-    return [{ source: '/assets/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] }];
+    // a week for images; PDFs (some served from Sanity by app/assets/docs) may be replaced at any time
+    return [{ source: '/assets/img/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] }];
   },
 };
 

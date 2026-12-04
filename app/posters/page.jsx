@@ -3,11 +3,13 @@ import ExpertCta from '../../components/ExpertCta';
 import { pageMeta } from '../../lib/seo';
 import '../../styles/pubs.css';
 import '../../styles/posters.css';
+import { getPosters } from '../../lib/research';
 
 export const viewport = { themeColor: '#0B3A33' };
 export const metadata = pageMeta({"title": "Posters — Knowledge Hub — Nutranovel Additives", "description": "Nutranovel Additives features in trade magazines and at livestock and poultry events.", "path": "/posters"});
 
-export default function PostersPage() {
+export default async function PostersPage() {
+  const posters = await getPosters();
   return (
     <Shell pageClass="sp-page ps-page" active="Knowledge Hub" toast scripts={["chrome", "pubs", "news"]}
       afterToTop={<>
@@ -114,123 +116,79 @@ export default function PostersPage() {
         </section>
         <section className="psl" id="posters">
           <div className="wrap">
-            <article className="psi rv">
-              <div className="psi__stage">
-                <figure className="psi__cover">
-                  <img src="/assets/img/posters/gulf-agriculture-2025-sep-oct-cover.jpg" alt="Cover of Gulf Agriculture" loading="lazy" />
-                </figure>
-                <figure className="psi__ad">
-                  <button type="button" className="psi__zoom" data-zoom="/assets/img/posters/prokool-gulf-agriculture-ad.jpg" aria-label="Enlarge the advertisement preview">
-                    <img src="/assets/img/posters/prokool-gulf-agriculture-ad.jpg" alt="ProKooL advertisement in Gulf Agriculture" loading="lazy" />
-                    {" "}
-                    <span className="psi__zoomic">
+            {posters.map(p => (
+              <article className="psi rv" key={p.file}>
+                <div className={p.coverSrc ? "psi__stage" : "psi__stage psi__stage--solo"}>
+                  {p.coverSrc && (
+                    <figure className="psi__cover">
+                      <img src={p.coverSrc} alt={p.coverAlt} loading="lazy" />
+                    </figure>
+                  )}
+                  <figure className="psi__ad">
+                    <button type="button" className="psi__zoom" data-zoom={p.advertSrc} aria-label="Enlarge the advertisement preview">
+                      <img src={p.advertSrc} alt={p.advertAlt} loading="lazy" />
+                      {" "}
+                      <span className="psi__zoomic">
+                        <svg>
+                          <use href="#ps-zoom" />
+                        </svg>
+                      </span>
+                    </button>
+                  </figure>
+                  <span className="psi__yr" aria-label={`Published ${p.year}`}>
+                    <b>{String(p.year).slice(0, 2)}</b>
+                    <b>{String(p.year).slice(2)}</b>
+                  </span>
+                </div>
+                <div className="psi__card">
+                  {p.issn && (
+                    <p className="psi__kick">
                       <svg>
-                        <use href="#ps-zoom" />
+                        <use href="#ps-mag" />
                       </svg>
-                    </span>
-                  </button>
-                </figure>
-                <span className="psi__yr" aria-label="Published 2025">
-                  <b>20</b>
-                  <b>25</b>
-                </span>
-              </div>
-              <div className="psi__card">
-                <p className="psi__kick">
-                  <svg>
-                    <use href="#ps-mag" />
-                  </svg>
-                  ISSN 1151-8407
-                </p>
-                <h2 className="psi__t">
-                  <button type="button" data-lead="Gulf Agriculture (September- October 2025) — ProKooL advertisement, page 10" data-file="/assets/docs/papers/gulf-agriculture-2025-sep-oct.pdf">
-                    Gulf Agriculture
-                  </button>
-                </h2>
-                <p className="psi__x">ProKooL promotion in an international agricultural trade magazine.</p>
-                <div className="psi__pgs">
-                  <p className="psi__pg">
-                    <svg>
-                      <use href="#ps-page" />
-                    </svg>
-                    Page- 10
-                  </p>
-                </div>
-                <div className="psi__ctas">
-                  <button className="psi__get" type="button" data-lead="Gulf Agriculture (September- October 2025) — ProKooL advertisement, page 10" data-file="/assets/docs/papers/gulf-agriculture-2025-sep-oct.pdf">
-                    <svg>
-                      <use href="#sp-mail" />
-                    </svg>
-                    View Advertisement
-                  </button>
-                  {" "}
-                  <a className="btn btn--line" href="/prokool">
-                    Explore ProKooL®{" "}
-                    <svg className="ic ic--sm">
-                      <use href="#i-arrow" />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-            <article className="psi rv">
-              <div className="psi__stage psi__stage--solo">
-                <figure className="psi__ad">
-                  <button type="button" className="psi__zoom" data-zoom="/assets/img/posters/lamissure-livestock-poultry-mea-2026.jpg" aria-label="Enlarge the advertisement preview">
-                    <img src="/assets/img/posters/lamissure-livestock-poultry-mea-2026.jpg" alt={"Lamissure\u00ae editorial feature in Livestock & Poultry Middle East & Asia"} loading="lazy" />
-                    {" "}
-                    <span className="psi__zoomic">
+                      {p.issn}
+                    </p>
+                  )}
+                  <h2 className="psi__t">
+                    <button type="button" data-lead={p.request} data-file={p.path}>
+                      {p.magazine}
+                    </button>
+                  </h2>
+                  <p className="psi__x">{p.summary}</p>
+                  {p.pages.length > 0 && (
+                    <div className="psi__pgs">
+                      {p.pages.map(pg => (
+                        <p className="psi__pg" key={pg}>
+                          <svg>
+                            <use href="#ps-page" />
+                          </svg>
+                          {pg}
+                        </p>
+                      ))}
+                    </div>
+                  )}
+                  <div className="psi__ctas">
+                    <button className="psi__get" type="button" data-lead={p.request} data-file={p.path}>
                       <svg>
-                        <use href="#ps-zoom" />
+                        <use href="#sp-mail" />
                       </svg>
-                    </span>
-                  </button>
-                </figure>
-                <span className="psi__yr" aria-label="Published 2026">
-                  <b>20</b>
-                  <b>26</b>
-                </span>
-              </div>
-              <div className="psi__card">
-                <h2 className="psi__t">
-                  <button type="button" data-lead={"Livestock & Poultry Middle East & Asia (2026) \u2014 ProKooL advertisement, page 9; Lamissure editorial, page 23"} data-file="/assets/docs/papers/livestock-poultry-mea-2026.pdf">
-                    Livestock &amp; Poultry Middle East &amp; Asia
-                  </button>
-                </h2>
-                <p className="psi__x">
-                  Product advertisement for ProKooL® and Editorial feature on Lamissure® in an international livestock and poultry industry magazine.
-                </p>
-                <div className="psi__pgs">
-                  <p className="psi__pg">
-                    <svg>
-                      <use href="#ps-page" />
-                    </svg>
-                    Page- 9
-                  </p>
-                  <p className="psi__pg">
-                    <svg>
-                      <use href="#ps-page" />
-                    </svg>
-                    Page – 23
-                  </p>
+                      View Advertisement
+                    </button>
+                    {p.product?.route && (
+                      <>
+                        {" "}
+                        <a className="btn btn--line" href={`/${p.product.route}`}>
+                          {`Explore ${p.product.name}${p.product.mark || ''}`}{" "}
+                          <svg className="ic ic--sm">
+                            <use href="#i-arrow" />
+                          </svg>
+                        </a>
+                      </>
+                    )}
+                  </div>
                 </div>
-                <div className="psi__ctas">
-                  <button className="psi__get" type="button" data-lead={"Livestock & Poultry Middle East & Asia (2026) \u2014 ProKooL advertisement, page 9; Lamissure editorial, page 23"} data-file="/assets/docs/papers/livestock-poultry-mea-2026.pdf">
-                    <svg>
-                      <use href="#sp-mail" />
-                    </svg>
-                    View Advertisement
-                  </button>
-                  {" "}
-                  <a className="btn btn--line" href="/lamissure">
-                    Explore Lamissure®{" "}
-                    <svg className="ic ic--sm">
-                      <use href="#i-arrow" />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            </article>
+              </article>
+            ))}
           </div>
         </section>
         <ExpertCta id="help" />

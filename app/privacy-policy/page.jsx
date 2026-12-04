@@ -1,9 +1,11 @@
 import Shell from '../../components/Shell';
 import { pageMeta } from '../../lib/seo';
+import { getSettings } from '../../lib/settings';
 
 export const metadata = pageMeta({"title": "Privacy Policy — Nutranovel Additives", "description": "How we collect, use and protect the information you share with us.", "path": "/privacy-policy"});
 
-export default function PrivacyPolicyPage() {
+export default async function PrivacyPolicyPage() {
+  const s = await getSettings();
   return (
     <Shell pageClass="legal-page" legal scripts={["news"]}>
       <main id="main">
@@ -121,7 +123,7 @@ export default function PrivacyPolicyPage() {
               <h2>Your rights</h2>
               <p>
                 Subject to applicable law, including India’s Digital Personal Data Protection Act, 2023, you may request access to, correction of, or deletion of your personal data, withdraw consent, or raise a grievance. Contact us at{" "}
-                <a href="mailto:sales@nutranovel.com">sales@nutranovel.com</a>
+                <a href={`mailto:${s.salesEmail}`}>{s.salesEmail}</a>
                 {" "}and we will respond within a reasonable time.
               </p>
             </section>

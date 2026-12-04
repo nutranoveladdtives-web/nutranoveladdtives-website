@@ -1,9 +1,10 @@
-# Builds the one-page product sheets emailed for products with no client brochure, from content/products.json.
-# Run: python3 setup/make-product-sheets.py "$PWD"   (needs Google Chrome). Replace a sheet once the client supplies the real brochure.
+# Built the one-page product sheets emailed for products with no client brochure, from content/products.json as it was
+# before products moved to Sanity (commit 53da032). The sheets are now uploaded as each product's brochure in Sanity.
+# Run: python3 setup/make-product-sheets.py "$PWD"   (needs Google Chrome); upload the result in Sanity.
 import json, re, subprocess, sys, os
 R = sys.argv[1]  # repo root
 OUT = '/tmp'  # temporary HTML pages
-d = json.load(open(f'{R}/content/products.json'))['products']
+d = json.loads(subprocess.run(['git', '-C', R, 'show', '53da032:content/products.json'], capture_output=True, text=True, check=True).stdout)['products']
 pub = f'file://{R}/public'
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 for key in ['lamissure-plus', 'nutra1', 'nutra8', 'pathoblock']:
