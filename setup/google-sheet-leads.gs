@@ -1,8 +1,9 @@
 /**
  * Nutranovel website leads -> Google Sheet
  *
- * Paste this into the sheet's Extensions > Apps Script editor, then
- * Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
+ * Standalone Apps Script project "Nutranovel Website Leads" in nutranoveladdtives@gmail.com, writing to
+ * the Google Sheet "Nutranovel Website Leads" (SHEET_ID below) in the same account.
+ * Deployed as Web app (Execute as: Me, Who has access: Anyone); its URL is LEAD_WEBHOOK_URL in Vercel.
  * The website's /api/lead function posts each catalogue / brochure lead here.
  *
  * Scientific-paper requests also carry `file` (e.g. /assets/docs/papers/….pdf): the paper is then
@@ -15,6 +16,7 @@
  */
 const SITE = 'https://www.nutranovel.com';
 const NOTIFY_TO = 'sales@nutranovel.com';  // every website lead is emailed here
+const SHEET_ID = '1hGQ5GRBfHx03wuG6U9JWDm0FA4wuJv68wTyzZ_zGjng';  // Nutranovel Website Leads
 const SHEET_NAME = 'Leads';
 const HEADERS = ['Date', 'Name', 'Email', 'Phone', 'Company', 'Document', 'Page', 'Paper emailed'];
 
@@ -23,7 +25,7 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     const d = JSON.parse(e.postData.contents);
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const ss = SpreadsheetApp.openById(SHEET_ID);
     const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
     if (sh.getLastRow() === 0) {
       sh.appendRow(HEADERS);
