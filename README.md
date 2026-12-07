@@ -17,7 +17,7 @@ npm run build      # production build check
 | `app/<page>/page.jsx` | One folder per page; the folder name is the URL (`app/about-us` → `/about-us`). `app/page.jsx` is the home page. |
 | `components/Shell.jsx` | Wraps every page: icons, header, footer, back-to-top, toast and the page's scripts. |
 | `components/Header.jsx`, `Footer.jsx` | Site header (menu, search, mobile drawer) and footer. Edit once, changes everywhere. |
-| `components/ProductPage.jsx`, `lib/products.js` | Product pages (`/prokool` …) share this template. Products are edited in **Sanity**; `lib/products.js` feeds the home slider (`components/Featured.jsx`), Solutions page, menus, search and brochure emails. |
+| `components/ProductPage.jsx`, `lib/products.js` | Product pages (`/prokool` …) share this template. Products are edited in **Sanity**; `lib/products.js` feeds the home slider (`components/Featured.jsx`), Solutions page, menus and search. |
 | `app/[slug]/page.jsx` | Serves Sanity products (`/<web address>`) and blog articles (`/blog-<slug>`); anything else is a 404. |
 | `components/Blog.jsx` | Blog listing and articles. Articles are edited in **Sanity** (see below). |
 | `lib/research.js` | Scientific publications and posters from Sanity. |
@@ -29,7 +29,7 @@ npm run build      # production build check
 | `studio/` | The Sanity editor (schemas in `studio/schemas/`), hosted at https://nutranovel.sanity.studio |
 | `components/ExpertCta.jsx` | "Can't find what you're looking for?" band. |
 | `lib/behaviours/*.js` | Page interactions (menus, sliders, filters, forms), loaded by `components/Behaviour.jsx`. |
-| `app/api/lead/route.js` | Form endpoint for catalogue/brochure downloads, paper requests and newsletter sign-ups. |
+| `app/api/lead/route.js` | Form endpoint for catalogue/brochure requests (sent manually by sales, no auto-email), paper requests (paper emailed automatically) and newsletter sign-ups. |
 | `app/sitemap.js`, `app/robots.js` | Generated sitemap and robots.txt. Add new code pages to the list in `sitemap.js` (products and posts are added automatically). |
 | `lib/site.js` | The site's public address, used in the sitemap and share tags. **Change it when the domain moves.** |
 | `styles/` | `style.css` is global; each page imports its own stylesheet (`product.css`, `blog.css` …). |

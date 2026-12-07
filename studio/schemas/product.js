@@ -118,7 +118,7 @@ export default defineType({
     }),
     defineField({
       name: 'brochure', title: 'Brochure (PDF)', type: 'file', group: 'files', options: { accept: 'application/pdf' },
-      description: 'Emailed automatically to visitors who request it. Without a PDF, the visitor is told the team will send it.',
+      description: 'Kept for reference at /assets/docs/brochures/<web address>-brochure.pdf. Not emailed automatically: the sales team sends brochures to visitors who request one.',
     }),
   ],
   orderings: [{ title: 'Position', name: 'order', by: [{ field: 'order', direction: 'asc' }] }],
