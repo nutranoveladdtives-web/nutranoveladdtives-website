@@ -192,7 +192,8 @@
 .bodx__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .bodx__ph { margin: 0; aspect-ratio: 3 / 4; max-height: calc(100svh - 32px); background: #DDE7E4; }
 .bodx__ph img { width: 100%; height: 100%; object-fit: cover; }
-.bodx__ph img.swap { animation: fadeIn .4s var(--ease); }
+.bodx__ph { background-size: cover; background-position: center; }
+.bodx__ph img.swap { animation: fadeIn .35s var(--ease); }
 @keyframes fadeIn { from { opacity: 0; } }
 .bodx__meta { display: grid; align-content: center; gap: 12px; padding: clamp(28px, 4vw, 48px); }
 .bodx__meta h3 { font-size: clamp(28px, 3vw, 38px); font-weight: 800; letter-spacing: -.03em; }
