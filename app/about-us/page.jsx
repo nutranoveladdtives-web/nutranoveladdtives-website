@@ -25,7 +25,7 @@ export default async function AboutUsPage() {
       <main id="main">
         <section className="abh" id="top" data-hero>
           <div className="abh__media" aria-hidden="true">
-            <img src={hero} alt="" style={{ objectPosition: focus(a.heroImage) }} />
+            <img src={hero} alt={a.heroImage?.alt || ""} style={{ objectPosition: focus(a.heroImage) }} />
           </div>
           <div className="abh__shade" aria-hidden="true" />
           <div className="wrap abh__grid">
@@ -247,7 +247,7 @@ export default async function AboutUsPage() {
         </section>
         <section className="prt" id="partnerships">
           <div className="prt__media" aria-hidden="true">
-            <img src={img(a.partnershipsImage, { w: 2000 })} alt="" loading="lazy" style={{ objectPosition: focus(a.partnershipsImage) }} />
+            <img src={img(a.partnershipsImage, { w: 2000 })} alt={a.partnershipsImage?.alt || ""} loading="lazy" style={{ objectPosition: focus(a.partnershipsImage) }} />
           </div>
           <div className="prt__shade" aria-hidden="true" />
           <div className="wrap prt__in">
@@ -306,7 +306,7 @@ export default async function AboutUsPage() {
           <div className="wrap">
             <div className="cmt__card rv">
               <div className="cmt__media" aria-hidden="true">
-                <img src={img(a.commitmentImage, { w: 1400 })} alt="" loading="lazy" style={{ objectPosition: focus(a.commitmentImage) }} />
+                <img src={img(a.commitmentImage, { w: 1400 })} alt={a.commitmentImage?.alt || ""} loading="lazy" style={{ objectPosition: focus(a.commitmentImage) }} />
               </div>
               <div className="cmt__txt">
                 <p className="kicker">Looking Ahead</p>
@@ -339,11 +339,11 @@ export default async function AboutUsPage() {
                 <li className="bod__card rv" style={{ "--i": String(i) }} key={d._key}>
                   <button type="button" className="bod__btn" data-i={i} aria-label={`${d.name}, ${d.role} — view profile photo`}>
                     <span className="bod__ph">
-                      <img src={img(d.photo, { w: 700 })} data-full={img(d.photo, { w: 1400 })} alt={d.name} loading="lazy" style={{ "--pos": focus(d.photo) || "50% 28%" }} />
+                      <img src={img(d.photo, { w: 700 })} data-full={img(d.photo, { w: 1400 })} alt={d.photo?.alt || d.name} loading="lazy" style={{ "--pos": focus(d.photo) || "50% 28%" }} />
                     </span>
                     {" "}
                     <span className="bod__meta">
-                      <b>{d.name}</b>
+                      <h3>{d.name}</h3>
                       <span>{d.role}</span>
                     </span>
                     {" "}

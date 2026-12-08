@@ -6,7 +6,7 @@ import LeadDialog from '../components/LeadDialog';
 import Featured from '../components/Featured';
 import { getProducts } from '../lib/products';
 
-export const metadata = pageMeta({"title": "Nutranovel Additives — Naturally Effective. Scientifically Proven.", "description": "Nutranovel Additives develops phytogenic feed-additive solutions for poultry, cattle, swine, aquaculture and companion animals.", "path": "/"});
+export const metadata = pageMeta({"title": "Nutranovel - Phytogenic Feed Additives Manufacturer", "description": "Discover Nutranovel Additives' science-backed phytogenic feed additives for poultry, cattle, swine and aquaculture. Explore our solutions. Enquire today!", "path": "/"});
 
 export default async function HomePage() {
   const products = await getProducts();
@@ -20,7 +20,7 @@ export default async function HomePage() {
         <section className="hero" id="top">
           <div className="hero__media" aria-hidden="true">
             <div className="hero__blob">
-              <img src="/assets/img/hero-hen-sunrise.jpg" alt="" />
+              <img src="/assets/img/hero-hen-sunrise.jpg" alt="Natural Poultry Nutrition and Phytogenic Innovation by Nutranovel Additives" />
             </div>
           </div>
           <div className="hero__shade" aria-hidden="true" />
@@ -220,7 +220,7 @@ export default async function HomePage() {
                   <path className="leaf__run" pathLength="1" />
                   <path className="leaf__run" pathLength="1" />
                 </svg>
-                <p className="kicker kicker--l">Our Vision</p>
+                <h3 className="kicker kicker--l">Our Vision</h3>
                 <ol className="mission mission--vision">
                   <li>
                     <span>01</span>
@@ -243,7 +243,7 @@ export default async function HomePage() {
                   <path className="leaf__run" pathLength="1" />
                   <path className="leaf__run" pathLength="1" />
                 </svg>
-                <p className="kicker">Our Mission</p>
+                <h3 className="kicker">Our Mission</h3>
                 <ol className="mission mission--goals">
                   <li>
                     <span>01</span>

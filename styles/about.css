@@ -176,7 +176,7 @@
 .bod__grid.is-mono .bod__ph img { filter: grayscale(1) contrast(1.05); }
 .bod__grid.is-mono .bod__btn:hover .bod__ph img, .bod__grid.is-mono .bod__btn:focus-visible .bod__ph img { filter: grayscale(0); }
 .bod__meta { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: grid; gap: 4px; padding: 22px 22px 22px; color: #fff; }
-.bod__meta b { font-size: 21px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+.bod__meta h3 { font-size: 21px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
 .bod__meta span { font-size: 13.5px; font-weight: 600; color: var(--leaf-2); letter-spacing: .02em; }
 .bod__meta::before { content: ""; width: 36px; height: 3px; border-radius: 3px; background: var(--grad); margin-bottom: 8px; transition: width .5s var(--ease); }
 .bod__btn:hover .bod__meta::before { width: 64px; }
@@ -263,7 +263,7 @@ h2.loc__grp { line-height: 1.6; }
   .val__grid { grid-template-columns: 1fr; }
   .bod__grid { grid-template-columns: 1fr 1fr; gap: 14px; }
   .bod__meta { padding: 14px; }
-  .bod__meta b { font-size: 16px; }
+  .bod__meta h3 { font-size: 16px; }
   .bod__meta span { font-size: 12px; }
   .bodx__in { grid-template-columns: 1fr; }
   .bodx__ph { aspect-ratio: 4 / 4; }

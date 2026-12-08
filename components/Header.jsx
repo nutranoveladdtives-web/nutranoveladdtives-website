@@ -12,7 +12,7 @@ export default async function Header({ active, home = false }) {
       <div className="wrap hdr__in">
         <a className="brand" href="/" aria-label="Nutranovel Additives — home">
           <span className="brand__crop">
-            <img src="/assets/img/logo.png" alt="Nutranovel Additives" width="600" height="378" />
+            <img src="/assets/img/logo.png" alt="Nutranovel Additives Official Logo – Phytogenic Feed Additives and Animal Nutrition Solutions" width="600" height="378" />
           </span>
         </a>
         <nav className="nav" aria-label="Primary">
@@ -232,7 +232,7 @@ export default async function Header({ active, home = false }) {
       <div className="drawer__panel">
         <div className="drawer__top">
           <span className="brand__crop">
-            <img src="/assets/img/logo.png" alt="Nutranovel Additives" width="600" height="378" />
+            <img src="/assets/img/logo.png" alt="Nutranovel Additives Official Logo – Phytogenic Feed Additives and Animal Nutrition Solutions" width="600" height="378" />
           </span>
           {" "}
           <button className="icon-btn" id="menuClose" aria-label="Close menu">

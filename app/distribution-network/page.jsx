@@ -7,7 +7,7 @@ import { getCountries, listNames } from '../../lib/distribution';
 
 export async function generateMetadata() {
   const names = (await getCountries()).map(c => c.name);
-  return pageMeta({ title: 'Distribution Network — Nutranovel Additives', description: `Nutranovel Additives exports phytogenic feed additives from India to ${listNames(names)}, supporting importers at every step.`, path: '/distribution-network' });
+  return pageMeta({ title: 'Global Distribution Partners | Nutranovel Additives', description: `Nutranovel Additives exports phytogenic feed additives from India to ${listNames(names)}. Explore our network!`, path: '/distribution-network' });
 }
 
 export default async function DistributionNetworkPage() {
@@ -18,7 +18,7 @@ export default async function DistributionNetworkPage() {
       <main id="main">
         <section className="dnh" id="top">
           <div className="dnh__media" aria-hidden="true">
-            <img src="/assets/img/dn/hero-ship.jpg" alt="" />
+            <img src="/assets/img/dn/hero-ship.jpg" alt="Nutranovel Additives' Phytogenic Feed Additives from India to Global Markets" />
           </div>
           <div className="dnh__shade" aria-hidden="true" />
           <div className="wrap dnh__grid">
@@ -174,7 +174,7 @@ export default async function DistributionNetworkPage() {
           <div className="wrap xin__grid">
             <div className="xin__vis rv">
               <figure className="xin__img">
-                <img src="/assets/img/dn/port-team.jpg" alt="Two logistics staff in safety gear reviewing a shipment on a tablet at a container port" loading="lazy" />
+                <img src="/assets/img/dn/port-team.jpg" alt="Nutranovel Additives Team Supporting Global Shipping and Distribution of Phytogenic Feed Additives" loading="lazy" />
               </figure>
               <div className="xin__chip xin__chip--a" aria-hidden="true">
                 <span className="xin__flag" />
@@ -388,7 +388,7 @@ export default async function DistributionNetworkPage() {
         </section>
         <section className="dncta">
           <div className="dncta__bg" aria-hidden="true">
-            <img src="/assets/img/dn/containers.jpg" alt="" loading="lazy" />
+            <img src="/assets/img/dn/containers.jpg" alt="International Export and Distribution by Nutranovel Additives" loading="lazy" />
           </div>
           <div className="wrap dncta__in rv">
             <span className="dncta__ic" aria-hidden="true">

@@ -4,7 +4,7 @@ import '../../styles/blog.css';
 
 export const revalidate = 300;
 export const viewport = { themeColor: '#0B3A33' };
-export const metadata = pageMeta({"title": "Blog — Knowledge Hub — Nutranovel Additives", "description": "Insights on phytogenics from Nutranovel Additives.", "path": "/blog"});
+export const metadata = pageMeta({"title": "Blog – Nutranovel Additives", "description": "Discover the latest insights, research and expert tips on phytogenics, poultry nutrition, animal health and sustainable livestock production.", "path": "/blog"});
 
 export default function Page() {
   return <BlogListPage />;

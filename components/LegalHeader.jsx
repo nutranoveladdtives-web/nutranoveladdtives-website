@@ -5,7 +5,7 @@ export default function LegalHeader() {
       <div className="wrap hdr__in">
         <a className="brand" href="/" aria-label="Nutranovel Additives — home">
           <span className="brand__crop">
-            <img src="/assets/img/logo.png" alt="Nutranovel Additives" width="600" height="378" />
+            <img src="/assets/img/logo.png" alt="Nutranovel Additives Official Logo – Phytogenic Feed Additives and Animal Nutrition Solutions" width="600" height="378" />
           </span>
         </a>
         {" "}

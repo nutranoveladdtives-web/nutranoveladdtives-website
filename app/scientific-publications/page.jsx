@@ -6,7 +6,7 @@ import { preload } from 'react-dom';
 import { getPublications } from '../../lib/research';
 
 export const viewport = { themeColor: '#0B3A33' };
-export const metadata = pageMeta({"title": "Scientific Publications — Knowledge Hub — Nutranovel Additives", "description": "Peer-reviewed research papers by the Nutranovel Additives research and development team.", "path": "/scientific-publications"});
+export const metadata = pageMeta({"title": "Scientific Publications & Research | Nutranovel", "description": "Explore Nutranovel Additives' scientific publications on phytogenic feed additives, poultry gut health, heat stress and animal nutrition. Read our research!", "path": "/scientific-publications"});
 
 export default async function ScientificPublicationsPage() {
   const pubs = await getPublications();
@@ -93,7 +93,7 @@ export default async function ScientificPublicationsPage() {
       </>}>
       <main id="main">
         <section className="sph" id="top" data-hero>
-          <img className="sph__img" src="/assets/img/rd-lab.jpg" alt="" aria-hidden="true" />
+          <img className="sph__img" src="/assets/img/rd-lab.jpg" alt="Nutranovel Additives Research and Development Laboratory for Phytogenic Feed Additive Innovation" />
           {" "}
           <span className="sph__shade" aria-hidden="true" />
           <div className="wrap sph__in">

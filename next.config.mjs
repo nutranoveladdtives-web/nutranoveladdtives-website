@@ -14,6 +14,10 @@ const nextConfig = {
       },
       { source: '/index.html', destination: '/', permanent: true },
       { source: '/:page([a-z0-9-]+).html', destination: '/:page', permanent: true },
+      // Old Wix pages (SEO team, 2026-12-08) — 301 so search engines move their ranking to the new pages
+      { source: '/innovation', destination: '/about-us', statusCode: 301 },
+      { source: '/services', destination: '/solutions', statusCode: 301 },
+      { source: '/milestones', destination: '/about-us', statusCode: 301 },
     ];
   },
   async headers() {

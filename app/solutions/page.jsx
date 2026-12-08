@@ -15,7 +15,7 @@ const solData = products => JSON.stringify({
   species: Object.fromEntries(Object.entries(SPECIES).map(([k, v]) => [k, [v.label, v.icon]])),
 }).replace(/</g, '\\u003c');
 
-export const metadata = pageMeta({"title": "Solutions — Nutranovel Additives", "description": "Phytogenic feed-additive solutions from Nutranovel Additives for poultry, cattle, aquaculture, swine and companion animals.", "path": "/solutions"});
+export const metadata = pageMeta({"title": "Phytogenic Feed Additives & Solutions | Nutranovel", "description": "Explore Nutranovel Additives' range of phytogenic feed additives for poultry, cattle, swine and aquaculture. Discover our solutions and enquire today!", "path": "/solutions"});
 
 export default async function SolutionsPage() {
   const [s, products] = await Promise.all([getSettings(), getProducts()]);
@@ -62,7 +62,7 @@ export default async function SolutionsPage() {
       <main id="main">
         <section className="solh" id="top">
           <div className="solh__media" aria-hidden="true">
-            <img src="/assets/img/pasture.jpg" alt="" />
+            <img src="/assets/img/pasture.jpg" alt="Sustainable Livestock Farming and Animal Nutrition by Nutranovel Additives" />
           </div>
           <div className="solh__shade" aria-hidden="true" />
           <div className="wrap solh__grid">

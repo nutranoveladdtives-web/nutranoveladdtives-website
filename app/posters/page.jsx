@@ -6,7 +6,7 @@ import '../../styles/posters.css';
 import { getPosters } from '../../lib/research';
 
 export const viewport = { themeColor: '#0B3A33' };
-export const metadata = pageMeta({"title": "Posters — Knowledge Hub — Nutranovel Additives", "description": "Nutranovel Additives features in trade magazines and at livestock and poultry events.", "path": "/posters"});
+export const metadata = pageMeta({"title": "Phytogenic Feed Additive Posters | Nutranovel Additives", "description": "Explore Nutranovel Additives' product advertisements and editorial features in leading agriculture, livestock and poultry magazines. View our featured posters!", "path": "/posters"});
 
 export default async function PostersPage() {
   const posters = await getPosters();

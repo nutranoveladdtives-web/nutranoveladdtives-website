@@ -25,10 +25,10 @@ export default function Featured({ products }) {
                 </div>
                 <div className="fslide__copy">
                   <span className={`tag ${p.tagCls}`}>{p.tag}</span>
-                  <h2 className="fslide__name">
+                  <h3 className="fslide__name">
                     {p.name}
                     {p.mark && <sup>{p.mark}</sup>}
-                  </h2>
+                  </h3>
                   <p className="fslide__sub">{p.sub}</p>
                   <p>{p.desc}</p>
                   <ul className="ticks">

@@ -82,6 +82,7 @@ export default defineType({
     defineField({ name: 'indication', title: 'Indication', type: 'text', rows: 2, group: 'page', validation: r => r.required() }),
     defineField({ name: 'moa', title: 'Mechanism of action', type: 'text', rows: 3, group: 'page', validation: r => r.required() }),
     defineField({ name: 'packaging', title: 'Packaging', type: 'string', group: 'page', description: 'e.g. 1 L, 25 Kg', validation: r => r.required() }),
+    defineField({ name: 'seoTitle', title: 'Google title (optional)', type: 'string', group: 'page', description: 'About 50–60 characters, shown as the blue link in Google. Empty = "<name> — Solutions — Nutranovel Additives".' }),
     defineField({ name: 'seoDescription', title: 'Google description', type: 'text', rows: 2, group: 'page', description: 'About 150 characters, shown in Google results.' }),
 
     defineField({
@@ -105,7 +106,8 @@ export default defineType({
       of: [defineArrayMember({
         type: 'object', name: 'pack',
         fields: [
-          { name: 'image', type: 'image', validation: r => r.required() },
+          { name: 'image', type: 'image', validation: r => r.required(),
+            fields: [{ name: 'alt', title: 'Image description (for Google and screen readers)', type: 'string', description: 'Empty = "<name> <shape> pack".' }] },
           { name: 'shape', type: 'string', options: { list: ['bottle', 'sack', 'spray'], layout: 'radio', direction: 'horizontal' }, initialValue: 'bottle', validation: r => r.required() },
         ],
         preview: { select: { media: 'image', title: 'shape' } },

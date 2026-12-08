@@ -72,7 +72,8 @@ export default defineType({
         fields: [
           { name: 'name', type: 'string', validation: r => r.required() },
           { name: 'role', type: 'string', title: 'Position', validation: r => r.required() },
-          { name: 'photo', type: 'image', options: { hotspot: true }, validation: r => r.required() },
+          { name: 'photo', type: 'image', options: { hotspot: true }, validation: r => r.required(),
+            fields: [{ name: 'alt', type: 'string', title: 'Image description (for Google and screen readers)', description: 'Empty = the name.' }] },
         ],
         preview: { select: { title: 'name', subtitle: 'role', media: 'photo' } },
       }],

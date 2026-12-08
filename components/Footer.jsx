@@ -10,7 +10,7 @@ export default async function Footer() {
           <div className="ftr__brand">
             <a className="ftr__logo" href="/" aria-label="Nutranovel Additives — back to top">
               <span className="brand__crop brand__crop--lg">
-                <img src="/assets/img/logo.png" alt="Nutranovel Additives" width="600" height="378" />
+                <img src="/assets/img/logo.png" alt="Nutranovel Additives Official Logo – Phytogenic Feed Additives and Animal Nutrition Solutions" width="600" height="378" />
               </span>
             </a>
             <p className="ftr__tag">Additives that express naturally</p>

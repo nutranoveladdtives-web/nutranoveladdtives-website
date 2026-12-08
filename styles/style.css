@@ -185,6 +185,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .sec__head--c .kicker::before, .sec__head--c .kicker::after { content: ""; width: 32px; height: 2px; border-radius: 2px; background: var(--grad); }
 .kicker--l { color: var(--forest); }
+.leaf h3.kicker { font-size: 13px; line-height: 1.6; letter-spacing: .18em; font-weight: 600; }
+.leaf--l h3.kicker { max-width: 420px; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
   background: #fff; border: 1px solid var(--line); color: var(--forest); font-size: 13px; font-weight: 600;
