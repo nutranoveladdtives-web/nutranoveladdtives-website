@@ -5,13 +5,19 @@ import { preload } from 'react-dom';
 import LeadDialog from '../components/LeadDialog';
 import Featured from '../components/Featured';
 import { getProducts } from '../lib/products';
+import JsonLd from '../components/JsonLd';
+import { homeSchema } from '../lib/schema';
+import { getSettings } from '../lib/settings';
 
 export const metadata = pageMeta({"title": "Nutranovel - Phytogenic Feed Additives Manufacturer", "description": "Discover Nutranovel Additives' science-backed phytogenic feed additives for poultry, cattle, swine and aquaculture. Explore our solutions. Enquire today!", "path": "/"});
 
 export default async function HomePage() {
   const products = await getProducts();
+  const s = await getSettings();
   preload("/assets/img/hero-hen-sunrise.jpg", { as: 'image' });
   return (
+    <>
+    <JsonLd data={homeSchema(s)} />
     <Shell active="Home" home loader toast scripts={["home", "news"]}
       afterToTop={<>
       <LeadDialog />
@@ -319,5 +325,6 @@ export default async function HomePage() {
         <ExpertCta />
       </main>
     </Shell>
+    </>
   );
 }

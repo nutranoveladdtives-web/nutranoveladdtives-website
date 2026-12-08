@@ -3,6 +3,9 @@ import { pageMeta } from '../../lib/seo';
 import '../../styles/about.css';
 import { preload } from 'react-dom';
 import { sanity, img, focus } from '../../lib/sanity';
+import JsonLd from '../../components/JsonLd';
+import { aboutSchema } from '../../lib/schema';
+import { getSettings } from '../../lib/settings';
 
 export const revalidate = 300;
 
@@ -17,10 +20,12 @@ export async function generateMetadata() {
 const H = ({ a, k }) => <>{a[`${k}Heading`]}{' '}<span className="tint">{a[`${k}Accent`]}</span></>;
 
 export default async function AboutUsPage() {
-  const a = await getAbout();
+  const [a, s] = await Promise.all([getAbout(), getSettings()]);
   const hero = img(a.heroImage, { w: 2000 });
   preload(hero, { as: 'image' });
   return (
+    <>
+    <JsonLd data={aboutSchema(s, a.board || [], d => img(d.photo, { w: 1400 }))} />
     <Shell pageClass="about-page" active="About Us" toast scripts={["chrome", "about", "news"]}>
       <main id="main">
         <section className="abh" id="top" data-hero>
@@ -392,5 +397,6 @@ export default async function AboutUsPage() {
         </section>
       </main>
     </Shell>
+    </>
   );
 }

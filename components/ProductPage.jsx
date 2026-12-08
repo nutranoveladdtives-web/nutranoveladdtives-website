@@ -4,6 +4,8 @@ import ExpertCta from './ExpertCta';
 import LeadDialog from './LeadDialog';
 import data from '../content/products.json';
 import { getProduct, getProducts } from '../lib/products';
+import JsonLd from './JsonLd';
+import { productSchema } from '../lib/schema';
 
 /* One template for every product page under Solutions (ProKooL, Lamissure …).
    Products are edited in Sanity (lib/products.js); content/products.json only holds the banner bubbles and species artwork. */
@@ -55,6 +57,8 @@ export default async function ProductPage({ route }) {
   if (p.hero[0]) preload(p.hero[0], { as: 'image' });
 
   return (
+    <>
+    <JsonLd data={productSchema(p)} />
     <Shell pageClass="pk-page" style={p.theme || undefined} active="Solutions" toast scripts={['chrome', 'product', 'lead', 'news']}
       afterToTop={<LeadDialog />}>
       <main id="main">
@@ -211,5 +215,6 @@ export default async function ProductPage({ route }) {
         <ExpertCta id="help" />
       </main>
     </Shell>
+    </>
   );
 }

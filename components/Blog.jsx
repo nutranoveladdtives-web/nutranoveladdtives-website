@@ -3,6 +3,9 @@ import Shell from './Shell';
 import ExpertCta from './ExpertCta';
 import { sanity, img } from '../lib/sanity';
 import { PortableText, toc, minutes } from './PortableText';
+import JsonLd from './JsonLd';
+import { postSchema } from '../lib/schema';
+import { getProducts } from '../lib/products';
 
 /* Blog listing + article pages. Articles are edited in Sanity (studio/schemas/post.js);
    the URL of each article is /blog-<slug>. */
@@ -11,7 +14,7 @@ const CATEGORIES = ['Poultry', 'Swine', 'Aquaculture', 'One Health'];
 const Title = ({ t }) => t.split(/(E\. coli)/).map((x, i) => (i % 2 ? <em key={i}>{x}</em> : x));
 
 // product cards in articles point at a product document; older ones stored the product's web address
-const FIELDS = `title, "slug": slug.current, category, badge, excerpt, mainImage, publishedAt, mins,
+const FIELDS = `title, "slug": slug.current, _updatedAt, category, badge, excerpt, mainImage, publishedAt, mins,
   body[]{ ..., _type == "productCard" => { "product": coalesce(productRef->slug.current, product) } }`;
 export async function getPosts() {
   const list = await sanity(`*[_type == "post" && defined(slug.current)] | order(publishedAt desc, order asc) { ${FIELDS} }`);
@@ -141,7 +144,13 @@ export async function BlogPostPage({ route }) {
   const related = posts.filter(q => q !== p)
     .sort((a, b) => (a.cat !== p.cat) - (b.cat !== p.cat) || posts.indexOf(a) - posts.indexOf(b)).slice(0, 3);
   preload(p.img, { as: 'image' });
+  // schema images: the article photo, then the pack shots of products featured in the article
+  const products = await getProducts();
+  const packs = (p.body || []).filter(b => b._type === 'productCard')
+    .map(b => products.find(x => x.route === String(b.product || '').replace(/^\/|\/$/g, '').split('/').pop())?.hero.at(-1));
   return (
+    <>
+    <JsonLd data={postSchema(p, [p.img, ...new Set(packs)])} />
     <Shell pageClass="bl-page bl-post" active="Knowledge Hub" toast scripts={['chrome', 'blog', 'news']}>
       <main id="main">
         <section className="bah" id="top" data-hero>
@@ -220,5 +229,6 @@ export async function BlogPostPage({ route }) {
         <ExpertCta id="help" />
       </main>
     </Shell>
+    </>
   );
 }

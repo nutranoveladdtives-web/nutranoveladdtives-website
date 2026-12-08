@@ -5,6 +5,8 @@ import '../../styles/sol.css';
 import { preload } from 'react-dom';
 import { getSettings, tel } from '../../lib/settings';
 import { getProducts, SPECIES } from '../../lib/products';
+import JsonLd from '../../components/JsonLd';
+import { solutionsSchema } from '../../lib/schema';
 
 /* Data for the product pop-up (lib/behaviours/sol.js). */
 const solData = products => JSON.stringify({
@@ -22,6 +24,8 @@ export default async function SolutionsPage() {
   const count = k => products.filter(p => p.species.includes(k)).length;
   preload("/assets/img/pasture.jpg", { as: 'image' });
   return (
+    <>
+    <JsonLd data={solutionsSchema(metadata, products)} />
     <Shell pageClass="sol-page" active="Solutions" toast scripts={["sol", "news"]}
       afterMain={<>
       <dialog className="pmodal" id="pmodal" aria-labelledby="pmName">
@@ -259,5 +263,6 @@ export default async function SolutionsPage() {
         <ExpertCta id="help" />
       </main>
     </Shell>
+    </>
   );
 }
