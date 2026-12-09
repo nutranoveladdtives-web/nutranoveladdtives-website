@@ -18,6 +18,13 @@ const nextConfig = {
       { source: '/innovation', destination: '/about-us', statusCode: 301 },
       { source: '/services', destination: '/solutions', statusCode: 301 },
       { source: '/milestones', destination: '/about-us', statusCode: 301 },
+      // Other old Wix addresses Google may still list (client report, 2026-12-09)
+      { source: '/post/:slug*', destination: '/blog', statusCode: 301 },
+      { source: '/blog/categories/:slug*', destination: '/blog', statusCode: 301 },
+      { source: '/home', destination: '/', statusCode: 301 },
+      { source: '/products', destination: '/solutions', statusCode: 301 },
+      { source: '/contact', destination: '/locations', statusCode: 301 },
+      { source: '/contact-us', destination: '/locations', statusCode: 301 },
     ];
   },
   async headers() {

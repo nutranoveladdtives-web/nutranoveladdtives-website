@@ -1,5 +1,4 @@
 import { SITE } from '../lib/site';
-import TawkTo from '../components/TawkTo';
 import '../styles/style.css';
 import '../styles/shell.css';
 
@@ -30,7 +29,7 @@ export default function RootLayout({ children }) {
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
       </head>
-      <body>{children}<TawkTo /></body>
+      <body>{children}</body>
     </html>
   );
 }
