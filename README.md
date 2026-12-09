@@ -29,7 +29,7 @@ npm run build      # production build check
 | `studio/` | The Sanity editor (schemas in `studio/schemas/`), hosted at https://nutranovel.sanity.studio |
 | `components/ExpertCta.jsx` | "Can't find what you're looking for?" band. |
 | `lib/behaviours/*.js` | Page interactions (menus, sliders, filters, forms), loaded by `components/Behaviour.jsx`. |
-| `app/api/lead/route.js` | Form endpoint for catalogue, brochure, paper and magazine requests and newsletter sign-ups. Logs the lead to the sheet + sales@ email; no PDF is emailed automatically (sales sends them manually). |
+| `app/api/lead/route.js` | Form endpoint for catalogue, brochure, paper and magazine requests and newsletter sign-ups. Logs the lead to the sheet + sales@ email. Scientific papers are emailed to the visitor automatically; catalogues, brochures and magazines are sent manually by sales. |
 | `app/sitemap.js`, `app/robots.js` | Generated sitemap and robots.txt. Add new code pages to the list in `sitemap.js` (products and posts are added automatically). |
 | `lib/site.js` | The site's public address, used in the sitemap and share tags. **Change it when the domain moves.** |
 | `styles/` | `style.css` is global; each page imports its own stylesheet (`product.css`, `blog.css` …). |

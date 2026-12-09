@@ -15,6 +15,7 @@ const LOAD = {
   pubs: () => import('../lib/behaviours/pubs'),
   research: () => import('../lib/behaviours/research'),
   sol: () => import('../lib/behaviours/sol'),
+  search: () => import('../lib/behaviours/search'),
 };
 
 export default function Behaviour({ scripts }) {

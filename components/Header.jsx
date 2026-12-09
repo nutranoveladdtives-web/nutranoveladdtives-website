@@ -1,9 +1,13 @@
 import { Fragment } from 'react';
 import { getSettings } from '../lib/settings';
-import { getProducts, searchMap } from '../lib/products';
+import { getProducts, searchIndex } from '../lib/products';
+import { sanity } from '../lib/sanity';
 /* Site header, search bar and mobile drawer. `active` is the top-menu label of the current page. */
 export default async function Header({ active, home = false }) {
-  const [s, products] = await Promise.all([getSettings(), getProducts()]);
+  const [s, products, posts] = await Promise.all([
+    getSettings(), getProducts(),
+    sanity('*[_type == "post" && defined(slug.current)] | order(publishedAt desc){ title, "slug": slug.current, category }').catch(() => []),
+  ]);
   const on = label => (label === active ? ' is-on' : '');
   const cur = label => (label === active ? 'page' : undefined);
   return (
@@ -213,19 +217,20 @@ export default async function Header({ active, home = false }) {
             <use href="#i-search" />
           </svg>
           {" "}
-          <input type="search" id="searchInput" placeholder="Search solutions, species, research…" aria-label="Search the site" data-products={JSON.stringify(searchMap(products))} />
+          <input type="search" id="searchInput" placeholder="Search solutions, species, research…" aria-label="Search the site" autoComplete="off" data-index={JSON.stringify(searchIndex(products, posts || []))} />
           {" "}
           <span className="searchbar__hint">
             Try:{" "}
-            <a href="/#featured" data-product="ProKool">ProKooL</a>
+            <a href="/prokool">ProKooL</a>
             {" "}
-            <a href="/#featured" data-product="Metasync">Metasync</a>
+            <a href="/metasync">Metasync</a>
             {" "}
-            <a href="/#species" data-species="Poultry">Poultry</a>
+            <a href="/solutions?species=poultry">Poultry</a>
             {" "}
-            <a href="/#species" data-species="Swine">Swine</a>
+            <a href="/solutions?species=swine">Swine</a>
           </span>
         </form>
+        <ul className="wrap searchres" id="searchResults" role="listbox" aria-label="Search results" hidden />
       </div>
     </header>
     <div className="drawer" id="drawer" aria-hidden="true">

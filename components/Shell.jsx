@@ -33,7 +33,7 @@ export default function Shell({
       {!legal && !noToTop && <ToTop />}
       {afterToTop}
       {toast && <Toast />}
-      <Behaviour scripts={scripts} />
+      <Behaviour scripts={legal ? scripts : [...scripts, 'search']} />
     </div>
   );
 }
