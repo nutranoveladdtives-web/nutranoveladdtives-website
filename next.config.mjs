@@ -25,6 +25,8 @@ const nextConfig = {
       { source: '/products', destination: '/solutions', statusCode: 301 },
       { source: '/contact', destination: '/locations', statusCode: 301 },
       { source: '/contact-us', destination: '/locations', statusCode: 301 },
+      // Unfinished R&D page shows in Google; send it to the Knowledge Hub (client video, 2026-12-10)
+      { source: '/research-and-development', destination: '/scientific-publications', statusCode: 301 },
     ];
   },
   async headers() {
